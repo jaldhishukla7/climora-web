@@ -1,11 +1,18 @@
+export interface AirflowRange {
+  cfm?: number | [number, number]
+  m3h?: number | [number, number]
+}
+
 export interface ProductSpec {
   label: string
   value: string
+  airflow?: AirflowRange
 }
 
 export interface ProductData {
   slug: string
   title: string
+  overviewHeading: string
   tagline: string
   description: string
   longDescription: string
@@ -20,6 +27,7 @@ export const allProducts: ProductData[] = [
   {
     slug: "air-handling-units",
     title: "Air Handling Units",
+    overviewHeading: "What are Air Handling Units?",
     tagline: "Precision-engineered airflow for demanding environments",
     description:
       "Precision-engineered AHUs designed for optimal air quality, temperature control, and energy efficiency in demanding industrial environments.",
@@ -28,8 +36,8 @@ export const allProducts: ProductData[] = [
     image: "/images/products/ahu.jpg",
     features: [
       "Double-skin insulated panels with thermal break construction",
-      "EC (Electronically Commutated) fan motors for energy savings",
-      "HEPA, bag, and panel filter options up to F9 grade",
+      "EC (Electronically Commutated) fan motors for energy efficiency",
+      "HEPA, bag, and panel filter options up to fine particulate grades",
       "Integrated heating and cooling coils",
       "Variable Air Volume (VAV) control compatibility",
       "BMS / SCADA integration ready",
@@ -37,14 +45,18 @@ export const allProducts: ProductData[] = [
       "Corrosion-resistant casing for harsh environments",
     ],
     specifications: [
-      { label: "Airflow Capacity", value: "500 – 200,000 CFM" },
+      {
+        label: "Airflow Capacity",
+        value: "500 – 200,000 CFM",
+        airflow: { cfm: [500, 200000] },
+      },
       { label: "Static Pressure", value: "Up to 150 mmWC" },
       { label: "Casing Material", value: "Galvanized Steel / Stainless Steel" },
       { label: "Panel Insulation", value: "50 mm PUF / Mineral Wool" },
-      { label: "Filter Efficiency", value: "G4 to H14 (HEPA)" },
+      { label: "Filter Options", value: "Pre-filter, Bag & HEPA stages" },
       { label: "Drive Type", value: "Direct / Belt Drive" },
-      { label: "Power Supply", value: "415V, 3-Phase, 50 Hz" },
-      { label: "Compliance", value: "ISO 16890, ASHRAE 52.2" },
+      { label: "Power Supply", value: "415V, 3-Phase, 50 Hz (project options available)" },
+      { label: "Pricing", value: "Quoted on request" },
     ],
     applications: [
       "Pharmaceutical & Biotech cleanrooms",
@@ -57,26 +69,30 @@ export const allProducts: ProductData[] = [
     benefits: [
       {
         title: "Energy Efficient",
-        description: "EC fans and VFD controls reduce energy consumption by up to 50% compared to conventional units.",
+        description:
+          "EC fans and VFD controls help reduce energy consumption compared to conventional fixed-speed units.",
       },
       {
         title: "Superior Air Quality",
-        description: "Multi-stage filtration ensures clean, healthy indoor air conforming to international standards.",
+        description:
+          "Multi-stage filtration supports clean, healthy indoor air across commercial and industrial environments.",
       },
       {
         title: "Low Maintenance",
-        description: "Easy-access panels and modular components reduce downtime and service costs significantly.",
+        description:
+          "Easy-access panels and modular components reduce downtime and service effort significantly.",
       },
     ],
   },
   {
     slug: "air-washer-units",
     title: "Air Washer Units",
+    overviewHeading: "What are Air Washer Units?",
     tagline: "Clean, humidified air for comfort and productivity",
     description:
       "Advanced air washing systems that combine humidification and air cleaning for improved indoor air quality and comfort.",
     longDescription:
-      "Climora Air Washer Units use water-spray technology to simultaneously cool, humidify, and clean incoming air. Ideal for textile mills, printing presses, and large commercial spaces, they remove dust, pollen, and soluble gases while maintaining precise humidity levels. Our air washers are designed for high efficiency and low operating costs, making them the preferred choice for process industries where humidity control is critical.",
+      "Climora Air Washer Units use water-spray technology to simultaneously cool, humidify, and clean incoming air. Ideal for textile mills, printing presses, and large commercial spaces, they remove dust, pollen, and soluble gases while maintaining controlled humidity levels. Our air washers are designed for reliable efficiency and practical operating costs, making them well suited for process industries where humidity control is critical.",
     image: "/images/products/air-washer.jpg",
     features: [
       "Spray nozzle array for uniform water distribution",
@@ -89,7 +105,11 @@ export const allProducts: ProductData[] = [
       "Easy drain and clean-out access",
     ],
     specifications: [
-      { label: "Airflow Capacity", value: "2,000 – 100,000 CFM" },
+      {
+        label: "Airflow Capacity",
+        value: "2,000 – 100,000 CFM",
+        airflow: { cfm: [2000, 100000] },
+      },
       { label: "Humidity Control Range", value: "40% – 95% RH" },
       { label: "Water Consumption", value: "0.5 – 5 L/min per unit" },
       { label: "Casing Material", value: "MS Powder Coated / SS 304" },
@@ -109,46 +129,54 @@ export const allProducts: ProductData[] = [
     benefits: [
       {
         title: "Dual Action: Cool & Humidify",
-        description: "Simultaneously cools and humidifies incoming air, reducing load on refrigeration systems.",
+        description:
+          "Simultaneously cools and humidifies incoming air, reducing load on refrigeration systems.",
       },
       {
-        title: "Natural Air Purification",
-        description: "Water spray scrubs dust, pollen, and soluble gases out of the air stream naturally.",
+        title: "Natural Air Cleaning",
+        description:
+          "Water spray scrubs dust, pollen, and soluble gases out of the air stream naturally.",
       },
       {
-        title: "Cost-Effective Operation",
-        description: "Low energy consumption compared to refrigerant-based systems with minimal running costs.",
+        title: "Practical Operation",
+        description:
+          "Lower electrical demand compared to mechanical refrigeration systems with straightforward upkeep.",
       },
     ],
   },
   {
     slug: "dehumidifiers",
     title: "Dehumidifiers",
+    overviewHeading: "What are Dehumidifiers?",
     tagline: "Precise humidity control for sensitive processes",
     description:
       "Industrial-grade dehumidification systems ensuring precise humidity control for sensitive manufacturing processes.",
     longDescription:
-      "Climora industrial dehumidifiers are engineered to maintain optimal humidity levels in environments where excess moisture causes product defects, equipment corrosion, or health hazards. Available in refrigerant-based and desiccant-based configurations, our dehumidifiers serve pharmaceutical storage, food processing, electronics manufacturing, and more. With intelligent controls and remote monitoring capability, they ensure 24/7 stable conditions.",
+      "Climora industrial dehumidifiers are engineered to maintain optimal humidity levels in environments where excess moisture causes product defects, equipment corrosion, or operational hazards. Available in refrigerant-based and desiccant-based configurations, our dehumidifiers serve pharmaceutical storage, food processing, electronics manufacturing, and more. With intelligent controls and remote monitoring capability, they support continuous stable conditions.",
     image: "/images/products/dehumidifier.jpg",
     features: [
       "Refrigerant-based and desiccant wheel options",
-      "Digital humidity controller with ±2% RH accuracy",
+      "Digital humidity controller with tight RH control",
       "Auto-defrost cycle for low-temperature operation",
       "Continuous drainage or internal tank options",
       "Washable pre-filter for extended life",
       "Remote monitoring via BMS / RS485 Modbus",
-      "Compact and portable or ducted configurations",
-      "Stainless steel internals for food-grade use",
+      "Compact portable or ducted configurations",
+      "Stainless steel internals for hygienic applications",
     ],
     specifications: [
       { label: "Dehumidification Capacity", value: "20 – 5,000 L/day" },
       { label: "Humidity Control", value: "30% – 90% RH" },
       { label: "Operating Temperature", value: "-20°C to +50°C" },
-      { label: "Refrigerant", value: "R-410A / R-134a (eco-friendly)" },
-      { label: "Airflow", value: "200 – 10,000 m³/hr" },
+      { label: "Refrigerant", value: "Lower-GWP refrigerant options where project allows" },
+      {
+        label: "Airflow",
+        value: "200 – 10,000 m³/hr",
+        airflow: { m3h: [200, 10000] },
+      },
       { label: "Casing", value: "Powder-Coated Steel / SS 304" },
-      { label: "Power Supply", value: "230V Single / 415V Three Phase" },
-      { label: "Compliance", value: "ISO 13793, ASHRAE 62.1" },
+      { label: "Power Supply", value: "230V Single / 415V Three Phase, 50 Hz" },
+      { label: "Pricing", value: "Quoted on request" },
     ],
     applications: [
       "Pharmaceutical storage & manufacturing",
@@ -161,26 +189,30 @@ export const allProducts: ProductData[] = [
     benefits: [
       {
         title: "Prevent Corrosion & Mold",
-        description: "Maintains safe humidity levels to protect equipment, products, and building structures.",
+        description:
+          "Maintains controlled humidity levels to protect equipment, products, and building structures.",
       },
       {
         title: "Precise Digital Control",
-        description: "Accurate ±2% RH control ensures stable conditions for sensitive manufacturing processes.",
+        description:
+          "Digital RH sensing supports stable conditions for moisture-sensitive manufacturing processes.",
       },
       {
         title: "Year-Round Reliability",
-        description: "Auto-defrost and wide operating temperature range ensure performance in all climates.",
+        description:
+          "Auto-defrost and wide operating temperature range support performance across seasonal climates.",
       },
     ],
   },
   {
     slug: "evaporative-cooling",
     title: "Evaporative Cooling",
-    tagline: "Eco-friendly cooling powered by nature",
+    overviewHeading: "What is Evaporative Cooling?",
+    tagline: "Water-evaporation cooling for open and semi-open spaces",
     description:
-      "Eco-friendly cooling solutions utilizing natural evaporation processes for sustainable temperature management.",
+      "Energy-conscious cooling solutions utilizing natural evaporation processes for industrial and commercial temperature management.",
     longDescription:
-      "Climora's Evaporative Cooling systems harness the natural power of water evaporation to deliver effective, energy-efficient cooling without harmful refrigerants. Up to 80% more energy-efficient than conventional air conditioning, our evaporative coolers are ideal for large open or semi-open industrial spaces like factories, warehouses, and sports arenas. They provide fresh, filtered air continuously — making the environment healthier and more comfortable.",
+      "Climora's Evaporative Cooling systems harness the natural process of water evaporation to deliver effective cooling without compressor-based refrigerants. Ideal for large open or semi-open industrial spaces like factories, warehouses, and sports arenas, our evaporative coolers provide continuous filtered outdoor air — making the workspace fresher and more comfortable.",
     image: "/images/products/evaporative.jpg",
     features: [
       "Cellulose or rigid media cooling pads",
@@ -190,17 +222,20 @@ export const allProducts: ProductData[] = [
       "Built-in drain valve for easy maintenance",
       "Optional evaporative pre-cooling for chillers",
       "Louver-controlled airflow direction",
-      "Eco-friendly — no refrigerants used",
+      "Refrigerant-free evaporative operation",
     ],
     specifications: [
-      { label: "Cooling Capacity", value: "1,000 – 50,000 CFM" },
+      {
+        label: "Cooling Airflow Capacity",
+        value: "1,000 – 50,000 CFM",
+        airflow: { cfm: [1000, 50000] },
+      },
       { label: "Pad Thickness", value: "100 mm / 150 mm" },
       { label: "Water Flow Rate", value: "5 – 50 L/min" },
-      { label: "Temperature Drop", value: "Up to 12°C (dry conditions)" },
       { label: "Media Type", value: "Cellulose / Rigid Corrugated PVC" },
       { label: "Power Consumption", value: "0.5 – 5 kW (typical)" },
-      { label: "Casing Material", value: "UV-Stabilised Plastic / GI Steel" },
-      { label: "Warranty", value: "2 Years Comprehensive" },
+      { label: "Casing Material", value: "UV-Stabilized Plastic / GI Steel" },
+      { label: "Pricing", value: "Quoted on request" },
     ],
     applications: [
       "Factories & manufacturing plants",
@@ -212,30 +247,34 @@ export const allProducts: ProductData[] = [
     ],
     benefits: [
       {
-        title: "Up to 80% Energy Savings",
-        description: "Uses only water and a fan — dramatically lower running costs vs. refrigerant-based AC.",
+        title: "Lower Energy Demand",
+        description:
+          "Uses water evaporation and fan power for significantly lower electrical draw than conventional mechanical AC.",
       },
       {
-        title: "100% Fresh Air Supply",
-        description: "Continuously draws in and cools fresh outdoor air rather than recirculating stale air.",
+        title: "Continuous Fresh Air",
+        description:
+          "Continuously draws in and cools fresh outdoor air rather than recirculating stale indoor air.",
       },
       {
-        title: "Zero Refrigerants",
-        description: "Environmentally friendly — no F-gases, no ozone depletion, no carbon penalties.",
+        title: "Refrigerant-Free Cooling",
+        description:
+          "Operates without chemical refrigerants, using direct water evaporation across cooling pads.",
       },
     ],
   },
   {
     slug: "fresh-air-units",
     title: "Fresh Air Units",
+    overviewHeading: "What are Fresh Air Units?",
     tagline: "Continuous fresh air with energy recovery",
     description:
       "High-performance fresh air handling systems providing continuous ventilation with energy recovery capabilities.",
     longDescription:
-      "Climora Fresh Air Units (FAUs) are designed to continuously introduce pre-conditioned outdoor air into occupied spaces, ensuring healthy indoor environments without compromising energy efficiency. Equipped with heat recovery wheels or plate heat exchangers, they recover up to 80% of the thermal energy from exhaust air, significantly reducing the energy cost of ventilation. Ideal for offices, hospitals, malls, and hotels.",
+      "Climora Fresh Air Units (FAUs) are designed to continuously introduce pre-conditioned outdoor air into occupied spaces, supporting healthy indoor environments while managing energy use. Equipped with heat recovery wheels or plate heat exchangers, they recover thermal energy from exhaust air to reduce ventilation heating and cooling loads. Ideal for offices, hospitals, malls, and hotels.",
     image: "/images/products/fresh-air.jpg",
     features: [
-      "Rotary heat recovery wheel (up to 80% efficiency)",
+      "Rotary heat recovery wheel option",
       "Plate heat exchanger option for cross-flow recovery",
       "Pre-filter + fine filter multi-stage filtration",
       "Cooling and heating coil sections",
@@ -245,14 +284,18 @@ export const allProducts: ProductData[] = [
       "CO₂ / IAQ demand-controlled ventilation",
     ],
     specifications: [
-      { label: "Fresh Air Capacity", value: "500 – 50,000 CFM" },
-      { label: "Heat Recovery Efficiency", value: "Up to 80%" },
-      { label: "Filter Class", value: "G4 + F7 (standard)" },
+      {
+        label: "Fresh Air Capacity",
+        value: "500 – 50,000 CFM",
+        airflow: { cfm: [500, 50000] },
+      },
+      { label: "Heat Recovery", value: "Rotary wheel / Plate heat exchanger" },
+      { label: "Filter Stages", value: "Pre-filter + Fine filter" },
       { label: "Casing Insulation", value: "50 mm PUF panels" },
       { label: "Fan Type", value: "Backward Curved EC Fan" },
       { label: "Controls", value: "Modbus RTU / BACnet compatible" },
       { label: "Power Supply", value: "415V, 3-Phase, 50 Hz" },
-      { label: "Compliance", value: "ASHRAE 62.1, EN 308" },
+      { label: "Pricing", value: "Quoted on request" },
     ],
     applications: [
       "Corporate offices & IT parks",
@@ -260,26 +303,30 @@ export const allProducts: ProductData[] = [
       "Hotels & luxury resorts",
       "Shopping malls & retail outlets",
       "Schools & educational institutions",
-      "Residential apartments (MVHR systems)",
+      "Multi-family residential buildings",
     ],
     benefits: [
       {
         title: "Healthier Indoor Air",
-        description: "Continuous fresh air supply dilutes CO₂, VOCs, and pollutants for better occupant health.",
+        description:
+          "Continuous fresh air supply dilutes CO₂, VOCs, and airborne pollutants for better occupant comfort.",
       },
       {
         title: "Energy Recovery",
-        description: "Recovers up to 80% heat from exhaust air, drastically reducing cooling and heating loads.",
+        description:
+          "Recovers thermal energy from exhaust air, helping reduce cooling and heating loads.",
       },
       {
         title: "Smart Demand Control",
-        description: "CO₂ sensors adjust ventilation rates automatically, saving energy when spaces are unoccupied.",
+        description:
+          "CO₂ sensors adjust ventilation rates automatically, saving energy when spaces are lightly occupied.",
       },
     ],
   },
   {
     slug: "fan-coil-units",
     title: "Fan Coil Units",
+    overviewHeading: "What are Fan Coil Units?",
     tagline: "Zone-level comfort control for modern buildings",
     description:
       "Compact and efficient FCUs delivering precise zone-level heating and cooling for commercial spaces.",
@@ -289,16 +336,20 @@ export const allProducts: ProductData[] = [
     features: [
       "Available in 2-pipe and 4-pipe configurations",
       "Cassette, concealed, console, and vertical types",
-      "Low-noise EC fan motors (≤35 dB(A))",
-      "Copper tube, aluminium fin coil",
-      "Washable anti-bacterial filters",
+      "Low-noise EC fan motors",
+      "Copper tube, aluminum fin coil",
+      "Washable filters",
       "3-speed fan with auto mode",
       "Compatible with smart thermostats & BMS",
       "Drain pan with overflow protection",
     ],
     specifications: [
       { label: "Cooling Capacity", value: "0.5 – 15 kW per unit" },
-      { label: "Airflow", value: "150 – 2,500 m³/hr" },
+      {
+        label: "Airflow",
+        value: "150 – 2,500 m³/hr",
+        airflow: { m3h: [150, 2500] },
+      },
       { label: "Noise Level", value: "25 – 45 dB(A)" },
       { label: "Water Pipe Size", value: "DN15 – DN25" },
       { label: "Chilled Water Temp", value: "7°C / 12°C" },
@@ -317,26 +368,30 @@ export const allProducts: ProductData[] = [
     benefits: [
       {
         title: "Zone-Level Control",
-        description: "Individual control per room or zone maximizes comfort and avoids energy waste in unoccupied areas.",
+        description:
+          "Individual control per room or zone maximizes comfort and avoids energy waste in unoccupied areas.",
       },
       {
-        title: "Ultra-Quiet Operation",
-        description: "EC motors and optimised blade design deliver near-silent performance ideal for offices and hotels.",
+        title: "Quiet Operation",
+        description:
+          "EC motors and optimized blade design deliver low-noise performance suited for offices and hotels.",
       },
       {
         title: "Easy Installation",
-        description: "Compact, lightweight units fit into ceilings and walls with minimal structural modifications.",
+        description:
+          "Compact, lightweight units fit into ceilings and walls with minimal structural modifications.",
       },
     ],
   },
   {
     slug: "industrial-scrubbers",
     title: "Industrial Scrubbers",
-    tagline: "Advanced pollution control for cleaner operations",
+    overviewHeading: "What are Industrial Scrubbers?",
+    tagline: "Process exhaust treatment for cleaner operations",
     description:
-      "Advanced pollution control systems removing harmful particles and gases from industrial exhaust streams.",
+      "Industrial air treatment systems removing particulates, mists, and fumes from process exhaust streams.",
     longDescription:
-      "Climora Industrial Scrubbers are robust air pollution control systems designed to remove harmful dust, fumes, mists, and gaseous pollutants from industrial exhaust streams before discharge to atmosphere. Available as wet scrubbers, dry scrubbers, and venturi scrubbers, they meet CPCB / PCB emission norms for industries like chemical, pharma, metal processing, and waste treatment. Our scrubbers protect both workers and the environment.",
+      "Climora Industrial Scrubbers are robust air treatment systems designed to remove dust, fumes, mists, and gaseous contaminants from industrial exhaust streams before discharge. Available as wet scrubbers, dry scrubbers, and venturi scrubbers, they are engineered for chemical, pharmaceutical, metal processing, and waste treatment plants to help protect personnel, equipment, and surrounding environments.",
     image: "/images/products/scrubber.jpg",
     features: [
       "Wet, dry, and venturi scrubber configurations",
@@ -346,17 +401,21 @@ export const allProducts: ProductData[] = [
       "Variable throat venturi for variable flow",
       "Packed tower for gas absorption",
       "Integrated fan and stack assembly",
-      "CPCB-compliant design and documentation",
+      "Custom-engineered project documentation",
     ],
     specifications: [
-      { label: "Airflow Capacity", value: "1,000 – 200,000 m³/hr" },
-      { label: "Collection Efficiency", value: "Up to 99.5% for PM2.5" },
+      {
+        label: "Airflow Capacity",
+        value: "1,000 – 200,000 m³/hr",
+        airflow: { m3h: [1000, 200000] },
+      },
+      { label: "Scrubbing Stages", value: "Single / Multi-stage packed tower & venturi" },
       { label: "Material of Construction", value: "PP / FRP / SS 316L" },
       { label: "Operating Temperature", value: "Up to 200°C" },
       { label: "Inlet Dust Load", value: "Up to 50 g/Nm³" },
       { label: "Pressure Drop", value: "50 – 500 mmWC" },
       { label: "pH Control Range", value: "2 – 12" },
-      { label: "Compliance", value: "CPCB / GPCB / MoEF Norms" },
+      { label: "Pricing", value: "Quoted on request" },
     ],
     applications: [
       "Chemical & petrochemical plants",
@@ -368,47 +427,51 @@ export const allProducts: ProductData[] = [
     ],
     benefits: [
       {
-        title: "Regulatory Compliance",
-        description: "CPCB-compliant systems ensure your plant avoids fines, shutdowns, and legal liability.",
+        title: "Emission Control",
+        description:
+          "Designed to capture particulates, acid mists, and process fumes from industrial exhaust streams.",
       },
       {
         title: "Worker Safety",
-        description: "Removes toxic fumes and fine particles at source, protecting workers and surrounding communities.",
+        description:
+          "Removes hazardous fumes and airborne particles at source, supporting safer plant operations.",
       },
       {
         title: "Corrosion-Resistant Build",
-        description: "FRP/PP/SS construction handles aggressive acids, alkalis, and high-temperature exhaust.",
+        description:
+          "FRP, PP, and stainless steel construction handles aggressive acids, alkalis, and elevated exhaust temperatures.",
       },
     ],
   },
   {
     slug: "clean-room-systems",
     title: "Clean Room Systems",
-    tagline: "ISO-certified environments for contamination-free production",
+    overviewHeading: "What are Clean Room Systems?",
+    tagline: "Controlled environments for contamination-sensitive production",
     description:
-      "Complete cleanroom HVAC solutions meeting ISO standards for pharmaceutical and semiconductor facilities.",
+      "Complete cleanroom HVAC solutions engineered for pharmaceutical and semiconductor facilities.",
     longDescription:
-      "Climora delivers end-to-end cleanroom HVAC systems — from design and engineering to installation, validation, and commissioning. Our cleanrooms achieve ISO Class 3 to ISO Class 8 classifications with precisely controlled temperature, humidity, pressure differentials, and particulate counts. We serve pharmaceutical, biotech, semiconductor, and medical device manufacturers who demand zero-compromise environmental control.",
+      "Climora delivers end-to-end cleanroom HVAC systems — from airflow engineering and equipment supply to installation support and commissioning. Our cleanroom packages provide precisely controlled temperature, humidity, pressure differentials, and multi-stage HEPA/ULPA filtration. We serve pharmaceutical, biotech, semiconductor, and medical device manufacturers that require disciplined environmental control.",
     image: "/images/products/cleanroom.jpg",
     features: [
-      "HEPA / ULPA terminal filter units (H13–U16)",
+      "HEPA / ULPA terminal filter units",
       "Laminar flow supply air distribution",
       "Pressure cascade control (positive / negative)",
-      "Temperature ±0.5°C and RH ±2% control accuracy",
-      "GMP-compliant construction materials",
+      "Temperature and relative humidity control accuracy",
+      "Hygienic flush construction materials",
       "Stainless steel flush panels and coved corners",
       "Continuous particle monitoring integration",
-      "IQ/OQ/PQ validation documentation",
+      "Project submittal and commissioning documentation",
     ],
     specifications: [
-      { label: "ISO Classification", value: "ISO Class 3 – Class 8" },
-      { label: "Filter Type", value: "HEPA H13 / ULPA U15-U16" },
-      { label: "Air Changes per Hour", value: "20 – 600 ACH" },
+      { label: "Airflow Design", value: "Laminar & turbulent flow configurations" },
+      { label: "Filter Type", value: "HEPA / ULPA terminal filtration" },
+      { label: "Air Changes per Hour", value: "Project-specific ACH design" },
       { label: "Temperature Control", value: "18°C – 25°C ± 0.5°C" },
       { label: "Humidity Control", value: "30% – 60% RH ± 2%" },
       { label: "Pressure Differential", value: "5 – 20 Pa between zones" },
-      { label: "Particle Count", value: "Per ISO 14644-1 Table 1" },
-      { label: "Compliance", value: "WHO GMP, EU GMP, 21 CFR Part 11" },
+      { label: "Panel Options", value: "Flush GI / Stainless Steel modular panels" },
+      { label: "Pricing", value: "Quoted on request" },
     ],
     applications: [
       "Pharmaceutical tablet & sterile manufacturing",
@@ -416,124 +479,143 @@ export const allProducts: ProductData[] = [
       "Semiconductor & microelectronics fabrication",
       "Medical device assembly",
       "Aerospace component manufacturing",
-      "Research laboratories & BSL facilities",
+      "Research laboratories & containment rooms",
     ],
     benefits: [
       {
-        title: "Regulatory-Ready",
-        description: "Full IQ/OQ/PQ documentation and WHO/EU GMP compliance for smooth regulatory audits.",
+        title: "Submittal-Ready Engineering",
+        description:
+          "Detailed project submittals and commissioning support tailored to your facility protocols.",
       },
       {
-        title: "Zero Contamination",
-        description: "ULPA filters and laminar flow achieve sub-micron particulate control for critical environments.",
+        title: "Particulate Control",
+        description:
+          "Terminal HEPA/ULPA filtration and laminar airflow support strict contamination control.",
       },
       {
-        title: "Turnkey Delivery",
-        description: "From concept design to validated handover — Climora manages the entire cleanroom project.",
+        title: "Coordinated Delivery",
+        description:
+          "From airflow design to system commissioning — Climora coordinates the cleanroom HVAC scope.",
       },
     ],
   },
   {
     slug: "ventilation-systems",
     title: "Ventilation Systems",
+    overviewHeading: "What are Ventilation Systems?",
     tagline: "Engineered airflow for factories and commercial buildings",
     description:
       "Comprehensive ventilation engineering for factories, warehouses, and commercial buildings.",
     longDescription:
-      "Climora provides complete mechanical ventilation solutions covering supply air, exhaust air, and make-up air systems for industrial and commercial facilities. Our ventilation designs address thermal comfort, fume dilution, smoke extraction, and regulatory compliance. Whether it's a high-bay factory requiring destratification fans or a basement car park needing jet fans, Climora engineers the right solution for every application.",
+      "Climora provides complete mechanical ventilation solutions covering supply air, exhaust air, and make-up air systems for industrial and commercial facilities. Our ventilation designs address thermal comfort, fume dilution, and smoke extraction requirements. Whether it is a high-bay factory requiring air circulation or an enclosed garage requiring jet fans, Climora engineers the right solution for every application.",
     image: "/images/products/ventilation.jpg",
     features: [
       "Axial, centrifugal, and mixed-flow fan options",
-      "Duct design and pressure drop optimisation",
-      "Smoke extraction and fire-rated duct systems",
-      "Car park jet fan ventilation systems",
+      "Duct design and pressure drop optimization",
+      "Smoke extraction and high-temperature duct options",
+      "Garage jet fan ventilation systems",
       "Roof-mounted extract and supply units",
-      "Louvre and damper systems for airflow control",
+      "Louver and damper systems for airflow control",
       "Natural and hybrid ventilation integration",
       "Energy recovery from exhaust streams",
     ],
     specifications: [
-      { label: "Airflow Range", value: "500 – 500,000 m³/hr" },
+      {
+        label: "Airflow Range",
+        value: "500 – 500,000 m³/hr",
+        airflow: { m3h: [500, 500000] },
+      },
       { label: "Fan Types", value: "Axial / Centrifugal / Mixed Flow" },
       { label: "Static Pressure", value: "Up to 200 mmWC" },
       { label: "Duct Material", value: "GI / SS / FRP / Spiral" },
-      { label: "Fire Rating", value: "120 min rated (F/S class)" },
+      { label: "High-Temp Options", value: "Project-specific smoke extract assemblies" },
       { label: "Noise Control", value: "Silencers & vibration isolators" },
       { label: "Drive", value: "Direct / Belt / VFD" },
-      { label: "Compliance", value: "NBC 2016, NFPA 92, EN 12101" },
+      { label: "Pricing", value: "Quoted on request" },
     ],
     applications: [
       "Industrial factories & manufacturing plants",
-      "Underground car parks",
+      "Underground parking structures",
       "Warehouses & cold storage",
       "Commercial kitchens",
-      "Tunnel & metro ventilation",
-      "Atrium & high-rise smoke control",
+      "Tunnel & transit ventilation",
+      "Atrium & high-rise air movement",
     ],
     benefits: [
       {
-        title: "Code Compliant",
-        description: "Designs meet NBC 2016, NFPA 92, and local fire safety codes for safe, legal operation.",
+        title: "Project-Specific Engineering",
+        description:
+          "Systems engineered to match your facility layout, airflow volume, and local code requirements.",
       },
       {
-        title: "Energy Optimised",
-        description: "VFD-controlled fans and demand-based controls cut energy consumption significantly.",
+        title: "Energy Optimized",
+        description:
+          "VFD-controlled fans and demand-based controls help cut energy consumption significantly.",
       },
       {
         title: "Custom Engineered",
-        description: "Every system is CFD-modelled and engineered to the specific layout and load of your facility.",
+        description:
+          "Every system is sized and modeled to the specific layout and thermal load of your facility.",
       },
     ],
   },
   {
     slug: "exhaust-units",
     title: "Exhaust Units",
+    overviewHeading: "What are Exhaust Units?",
     tagline: "Powerful extraction to keep your space clean and safe",
     description:
       "High-performance exhaust units designed to efficiently remove stale air, heat, fumes, and contaminants from industrial and commercial spaces.",
     longDescription:
-      "Climora Exhaust Units are purpose-built to remove heat, moisture, odours, and airborne contaminants from industrial and commercial environments. Available as inline, roof-mounted, wall-mounted, and ducted configurations, they work as standalone extract systems or as part of a complete supply-and-extract ventilation strategy. With robust motor options and weather-resistant casings, Climora exhaust units are built for continuous, reliable operation even in harsh conditions.",
+      "Climora Exhaust Units are purpose-built to remove heat, moisture, odors, and airborne contaminants from industrial and commercial environments. Available as inline, roof-mounted, wall-mounted, and ducted configurations, they work as standalone extract systems or as part of a complete supply-and-extract ventilation strategy. With robust motor options and weather-resistant casings, Climora exhaust units are built for continuous, reliable operation even in harsh conditions.",
     image: "/images/products/exhaust-unit.jpg",
     features: [
       "Roof, wall, and inline mounting configurations",
       "Backward-curved and axial impeller designs",
       "Variable frequency drive (VFD) speed control",
-      "Weather-resistant aluminium / GI / FRP casing",
+      "Weather-resistant aluminum / GI / FRP casing",
       "Integrated backdraft damper",
       "Low-noise operation with vibration-isolated mounts",
-      "High-temperature rated models (up to 200°C)",
-      "ATEX-rated options for hazardous zones",
+      "High-temperature models (up to 200°C)",
+      "Special-duty options for demanding environments",
     ],
     specifications: [
-      { label: "Airflow Capacity", value: "200 – 100,000 m³/hr" },
+      {
+        label: "Airflow Capacity",
+        value: "200 – 100,000 m³/hr",
+        airflow: { m3h: [200, 100000] },
+      },
       { label: "Static Pressure", value: "Up to 100 mmWC" },
-      { label: "Casing Material", value: "GI / Aluminium / FRP / SS" },
+      { label: "Casing Material", value: "GI / Aluminum / FRP / SS" },
       { label: "Motor Type", value: "IE3 / EC Motor" },
       { label: "Max Operating Temp", value: "Up to 200°C (special models)" },
       { label: "Noise Level", value: "45 – 75 dB(A) at 1m" },
       { label: "Power Supply", value: "230V / 415V, 50 Hz" },
-      { label: "Compliance", value: "IS 4894, EN 14604, ATEX (optional)" },
+      { label: "Pricing", value: "Quoted on request" },
     ],
     applications: [
       "Commercial kitchens & restaurants",
       "Industrial workshops & factories",
       "Parking structures & basements",
       "Chemical storage & handling areas",
-      "Toilet & locker room extraction",
+      "Restroom & locker room extraction",
       "Paint booths & spray areas",
     ],
     benefits: [
       {
         title: "Reliable Extraction",
-        description: "Robust motors and weather-resistant casings ensure continuous, maintenance-free operation.",
+        description:
+          "Robust motors and weather-resistant casings support continuous, dependable operation.",
       },
       {
         title: "Safe Environments",
-        description: "Removes fumes, heat, and contaminants at source — protecting workers and equipment.",
+        description:
+          "Removes fumes, heat, and contaminants at source — protecting personnel and equipment.",
       },
       {
         title: "Flexible Configurations",
-        description: "Roof, wall, or inline options adapt to any building layout with minimal structural changes.",
+        description:
+          "Roof, wall, or inline options adapt to any building layout with minimal structural changes.",
       },
     ],
   },
