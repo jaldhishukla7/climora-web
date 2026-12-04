@@ -65,7 +65,7 @@ function buildOrganizationJsonLd(r: RegionConfig) {
     name: r.officeName,
     url: buildAbsoluteUrl(`/${r.slug}`),
     logo: buildAbsoluteUrl(company.logoPath),
-    telephone: r.phoneDisplay,
+    telephone: r.phones.length > 1 ? r.phones.map((p) => p.display) : r.phoneDisplay,
     address: {
       "@type": "PostalAddress",
       ...r.postalAddress,

@@ -22,6 +22,10 @@ function resolveTopicFromQuery(param: string | null): string {
     case "climora-prokitchen":
     case "commercial kitchen - climora prokitchen":
       return "Commercial kitchen - Climora ProKitchen"
+    case "clinox":
+    case "climora-clinox":
+    case "metal urban furniture - climora clinox":
+      return "Metal urban furniture - Climora ClinoX"
     case "air-handling":
     case "air handling / fresh-air units":
       return "Air handling / fresh-air units"
@@ -149,7 +153,7 @@ export function ContactPageClient() {
       setMessage("")
     } catch {
       setError(
-        `We could not submit the form right now. Please call us at ${activeRegion.phoneDisplay}.`
+        `We could not submit the form right now. Please call us at ${activeRegion.phones.map((p) => p.display).join(" or ")}.`
       )
     } finally {
       setIsSubmitting(false)
@@ -176,15 +180,20 @@ export function ContactPageClient() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <Phone className="h-5 w-5 text-[#2ECC9A] shrink-0" aria-hidden="true" />
-          <a
-            href={activeRegion.phoneHref}
-            aria-label={`Call us: ${activeRegion.phoneDisplay} — ${activeRegion.officeName}`}
-            className="font-semibold text-[#2ECC9A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
-          >
-            Call us: {activeRegion.phoneDisplay}
-          </a>
+        <div className="flex items-start gap-3">
+          <Phone className="h-5 w-5 text-[#2ECC9A] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="flex flex-col gap-1">
+            {activeRegion.phones.map((p, idx) => (
+              <a
+                key={p.href}
+                href={p.href}
+                aria-label={`${idx === 0 ? `Call us: ${p.display}` : p.display} — ${activeRegion.officeName}`}
+                className="font-semibold text-[#2ECC9A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
+              >
+                {idx === 0 ? `Call us: ${p.display}` : p.display}
+              </a>
+            ))}
+          </div>
         </div>
 
         <p className="text-white/90 text-sm leading-relaxed pt-2 border-t border-white/15">
@@ -410,11 +419,10 @@ export function ContactPageClient() {
                                 setHasUserChangedRegionFields(true)
                               }}
                               aria-pressed={airflowUnit === "CFM"}
-                              className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${
-                                airflowUnit === "CFM"
+                              className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${airflowUnit === "CFM"
                                   ? "bg-[#2B2D8E] text-white dark:bg-[#2ECC9A] dark:text-[#1a1b4b]"
                                   : "text-[#2B2D8E] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10"
-                              }`}
+                                }`}
                             >
                               CFM
                             </button>
@@ -425,11 +433,10 @@ export function ContactPageClient() {
                                 setHasUserChangedRegionFields(true)
                               }}
                               aria-pressed={airflowUnit === "m³/h"}
-                              className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${
-                                airflowUnit === "m³/h"
+                              className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${airflowUnit === "m³/h"
                                   ? "bg-[#2B2D8E] text-white dark:bg-[#2ECC9A] dark:text-[#1a1b4b]"
                                   : "text-[#2B2D8E] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10"
-                              }`}
+                                }`}
                             >
                               m³/h
                             </button>
@@ -488,9 +495,8 @@ export function ContactPageClient() {
 
           {/* Office Maps (current region first) */}
           <div
-            className={`mt-12 grid gap-8 ${
-              orderedMaps.length > 1 ? "md:grid-cols-2" : "grid-cols-1"
-            }`}
+            className={`mt-12 grid gap-8 ${orderedMaps.length > 1 ? "md:grid-cols-2" : "grid-cols-1"
+              }`}
           >
             {orderedMaps.map((office) => (
               <div
@@ -502,12 +508,17 @@ export function ContactPageClient() {
                     <h3 className="font-bold text-[#2B2D8E] dark:text-white">{office.label}</h3>
                     <p className="text-xs text-gray-600 dark:text-slate-300">{office.mapQuery}</p>
                   </div>
-                  <a
-                    href={office.phoneHref}
-                    className="text-xs font-semibold text-[#117A5A] dark:text-[#2ECC9A] hover:underline"
-                  >
-                    {office.phoneDisplay}
-                  </a>
+                  <div className="flex flex-col items-end gap-0.5">
+                    {office.phones.map((p) => (
+                      <a
+                        key={p.href}
+                        href={p.href}
+                        className="text-xs font-semibold text-[#117A5A] dark:text-[#2ECC9A] hover:underline"
+                      >
+                        {p.display}
+                      </a>
+                    ))}
+                  </div>
                 </div>
                 <div className="relative h-[320px] w-full bg-gray-100">
                   <iframe

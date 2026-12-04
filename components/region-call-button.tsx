@@ -15,20 +15,39 @@ export function RegionCallButton({
   showNumber = false,
 }: RegionCallButtonProps) {
   const { activeRegion } = useRegion()
-  const text = label
-    ? label
-    : showNumber
-      ? `Call ${activeRegion.phoneDisplay}`
-      : "Call Us Now"
+
+  if (label && activeRegion.phones.length === 1) {
+    return (
+      <a
+        href={activeRegion.phoneHref}
+        aria-label={`${label} — ${activeRegion.officeName}`}
+        className={className}
+      >
+        <Phone size={16} aria-hidden="true" />
+        <span>{label}</span>
+      </a>
+    )
+  }
 
   return (
-    <a
-      href={activeRegion.phoneHref}
-      aria-label={`${text} — ${activeRegion.officeName}`}
-      className={className}
-    >
-      <Phone size={16} aria-hidden="true" />
-      <span>{text}</span>
-    </a>
+    <>
+      {activeRegion.phones.map((p) => {
+        const text =
+          showNumber || activeRegion.phones.length > 1
+            ? `Call ${p.display}`
+            : label || "Call Us Now"
+        return (
+          <a
+            key={p.href}
+            href={p.href}
+            aria-label={`${text} — ${activeRegion.officeName}`}
+            className={className}
+          >
+            <Phone size={16} aria-hidden="true" />
+            <span>{text}</span>
+          </a>
+        )
+      })}
+    </>
   )
 }

@@ -29,6 +29,7 @@ export interface RegionConfig {
   postalAddress: PostalAddress
   phoneDisplay: string
   phoneHref: string
+  phones: { display: string; href: string }[]
   whatsappEnabled: boolean
   whatsappNumber: string
   mapQuery: string
@@ -73,6 +74,7 @@ export const company = {
       },
       phoneDisplay: "+1 224 806 7241",
       phoneHref: "tel:+12248067241",
+      phones: [{ display: "+1 224 806 7241", href: "tel:+12248067241" }],
       whatsappEnabled: true,
       whatsappNumber: "12248067241",
       mapQuery: "155 Willowbrook Blvd, Wayne, NJ 07470",
@@ -112,6 +114,10 @@ export const company = {
       },
       phoneDisplay: "+91 81418 48212",
       phoneHref: "tel:+918141848212",
+      phones: [
+        { display: "+91 81418 48212", href: "tel:+918141848212" },
+        { display: "+91 98983 53202", href: "tel:+919898353202" },
+      ],
       whatsappEnabled: true,
       whatsappNumber: "918141848212",
       mapQuery: "13 Maruti Estate, GIDC Odhav, Ahmedabad 382415",
@@ -192,6 +198,7 @@ export const navLinks: NavItem[] = [
   { href: "/#about", label: "About" },
   { href: "/#products", label: "Products" },
   { href: "/products/climora-prokitchen", label: "ProKitchen", badge: "New" },
+  { href: "/products/clinox", label: "ClinoX", badge: "New" },
   { href: "/#industries", label: "Industries" },
   { href: "/#sustainability", label: "Sustainability" },
 ]
@@ -203,6 +210,7 @@ export const footerProductLinks = [
   { href: "/products/air-washer-units", label: "Air Washer Units" },
   { href: "/products/clean-room-systems", label: "Clean Room Systems" },
   { href: "/products/climora-prokitchen", label: "Climora ProKitchen" },
+  { href: "/products/clinox", label: "Climora ClinoX" },
 ]
 
 export const contactTopics = [
@@ -211,6 +219,7 @@ export const contactTopics = [
   "Air washer / evaporative cooling",
   "Dehumidifiers, clean rooms & scrubbers",
   "Commercial kitchen - Climora ProKitchen",
+  "Metal urban furniture - Climora ClinoX",
   "Other / not sure yet",
 ] as const
 

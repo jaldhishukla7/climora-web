@@ -124,13 +124,18 @@ export function ProKitchenPageClient() {
           </p>
           <p className="text-base leading-relaxed text-gray-800 dark:text-slate-100 font-medium">
             Quoted on request — no prices are published. Final specification, including dimensions, fuel or power, and configuration, is confirmed on your quotation before ordering.{" "}
-            <a
-              href={activeRegion.phoneHref}
-              aria-label={`Call ${activeRegion.phoneDisplay} — ${activeRegion.officeName}`}
-              className="text-[#2B2D8E] dark:text-[#2ECC9A] underline font-semibold hover:text-[#117A5A] dark:hover:text-white"
-            >
-              {`Call ${activeRegion.phoneDisplay}`}
-            </a>
+            {activeRegion.phones.map((p, idx) => (
+              <span key={p.href}>
+                {idx > 0 && " or "}
+                <a
+                  href={p.href}
+                  aria-label={`Call ${p.display} — ${activeRegion.officeName}`}
+                  className="text-[#2B2D8E] dark:text-[#2ECC9A] underline font-semibold hover:text-[#117A5A] dark:hover:text-white"
+                >
+                  {`Call ${p.display}`}
+                </a>
+              </span>
+            ))}
             , or{" "}
             <Link
               href={href("/contact?topic=prokitchen")}

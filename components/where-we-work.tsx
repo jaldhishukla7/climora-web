@@ -20,8 +20,8 @@ export function WhereWeWork() {
       detail: `Specify airflow in ${activeRegion.primaryAirflowUnit}, static pressure, or kitchen layout requirements.`,
     },
     {
-      title: "HVAC & ProKitchen packages",
-      detail: "Coordinated air handling, ventilation, cleanroom, and commercial kitchen equipment.",
+      title: "HVAC, ProKitchen & ClinoX packages",
+      detail: "Coordinated air handling, cleanroom, commercial kitchen, and metal urban furniture equipment.",
     },
     {
       title: "Quoted on request",
@@ -76,14 +76,17 @@ export function WhereWeWork() {
 
               {/* Direct Contact Links */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <a
-                  href={activeRegion.phoneHref}
-                  aria-label={`${activeRegion.phoneDisplay} — Call ${activeRegion.officeName}`}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f8f9ff] dark:bg-white/10 border border-[#2B2D8E]/15 dark:border-white/15 text-[#2B2D8E] dark:text-[#2ECC9A] text-sm font-semibold hover:border-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A]"
-                >
-                  <Phone className="h-4 w-4 text-[#117A5A] dark:text-[#2ECC9A]" aria-hidden="true" />
-                  <span>{activeRegion.phoneDisplay}</span>
-                </a>
+                {activeRegion.phones.map((p) => (
+                  <a
+                    key={p.href}
+                    href={p.href}
+                    aria-label={`${p.display} — Call ${activeRegion.officeName}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f8f9ff] dark:bg-white/10 border border-[#2B2D8E]/15 dark:border-white/15 text-[#2B2D8E] dark:text-[#2ECC9A] text-sm font-semibold hover:border-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A]"
+                  >
+                    <Phone className="h-4 w-4 text-[#117A5A] dark:text-[#2ECC9A]" aria-hidden="true" />
+                    <span>{p.display}</span>
+                  </a>
+                ))}
 
                 {activeRegion.whatsappEnabled && (
                   <a
@@ -129,14 +132,17 @@ export function WhereWeWork() {
                 <span>Request a quote</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
-              <a
-                href={activeRegion.phoneHref}
-                aria-label={`Call ${activeRegion.phoneDisplay} — ${activeRegion.officeName}`}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#2ECC9A] hover:bg-[#25b889] dark:bg-white/10 dark:hover:bg-white/20 text-[#1a1b4b] dark:text-white text-sm font-bold rounded-full border border-transparent dark:border-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A]"
-              >
-                <Phone size={15} aria-hidden="true" />
-                <span>{`Call ${activeRegion.phoneDisplay}`}</span>
-              </a>
+              {activeRegion.phones.map((p) => (
+                <a
+                  key={p.href}
+                  href={p.href}
+                  aria-label={`Call ${p.display} — ${activeRegion.officeName}`}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#2ECC9A] hover:bg-[#25b889] dark:bg-white/10 dark:hover:bg-white/20 text-[#1a1b4b] dark:text-white text-sm font-bold rounded-full border border-transparent dark:border-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A]"
+                >
+                  <Phone size={15} aria-hidden="true" />
+                  <span>{`Call ${p.display}`}</span>
+                </a>
+              ))}
             </div>
           </div>
 

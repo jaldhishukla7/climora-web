@@ -11,6 +11,7 @@ const quickLinks = [
   { href: "/#about", label: "About Us" },
   { href: "/#products", label: "Products" },
   { href: "/products/climora-prokitchen", label: "ProKitchen" },
+  { href: "/products/clinox", label: "ClinoX" },
   { href: "/#industries", label: "Industries" },
   { href: "/#sustainability", label: "Sustainability" },
   { href: "/contact", label: "Contact Us" },
@@ -91,15 +92,20 @@ export function Footer() {
                   ))}
                 </div>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 text-[#2ECC9A] shrink-0" aria-hidden="true" />
-                <a
-                  href={activeRegion.phoneHref}
-                  aria-label={`Phone: ${activeRegion.phoneDisplay} — Call ${activeRegion.label} office`}
-                  className="text-white/90 hover:text-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
-                >
-                  Phone: {activeRegion.phoneDisplay}
-                </a>
+              <div className="flex items-start gap-2.5">
+                <Phone className="h-4 w-4 text-[#2ECC9A] shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="flex flex-col gap-1">
+                  {activeRegion.phones.map((p, idx) => (
+                    <a
+                      key={p.href}
+                      href={p.href}
+                      aria-label={`${idx === 0 ? `Phone: ${p.display}` : p.display} — Call ${activeRegion.label} office`}
+                      className="text-white/90 hover:text-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
+                    >
+                      {idx === 0 ? `Phone: ${p.display}` : p.display}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

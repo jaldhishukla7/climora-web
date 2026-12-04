@@ -7,7 +7,7 @@ export function FloatingContact() {
   const { activeRegion } = useRegion()
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
       {activeRegion.whatsappEnabled && (
         <a
           href={`https://wa.me/${activeRegion.whatsappNumber}`}
@@ -21,15 +21,20 @@ export function FloatingContact() {
         </a>
       )}
 
-      <a
-        href={activeRegion.phoneHref}
-        aria-label={`Call ${activeRegion.phoneDisplay} — ${activeRegion.officeName}`}
-        className="inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#2ECC9A] hover:bg-[#25b889] text-[#1a1b4b] font-bold text-sm shadow-xl border-2 border-white dark:border-[#0b0d26] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] focus-visible:ring-offset-2"
-      >
-        <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
-        <span className="hidden sm:inline">{`Call ${activeRegion.phoneDisplay}`}</span>
-        <span className="sm:hidden">Call</span>
-      </a>
+      {activeRegion.phones.map((p, idx) => (
+        <a
+          key={p.href}
+          href={p.href}
+          aria-label={`Call ${p.display} — ${activeRegion.officeName}`}
+          className="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#2ECC9A] hover:bg-[#25b889] text-[#1a1b4b] font-bold text-sm shadow-xl border-2 border-white dark:border-[#0b0d26] transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] focus-visible:ring-offset-2"
+        >
+          <Phone className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <span className="hidden sm:inline">{`Call ${p.display}`}</span>
+          <span className="sm:hidden">
+            {activeRegion.phones.length > 1 ? `Call ${idx + 1}` : "Call"}
+          </span>
+        </a>
+      ))}
     </div>
   )
 }
