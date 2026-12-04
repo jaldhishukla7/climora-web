@@ -9,7 +9,6 @@ import { Label } from "@/components/ui/label"
 import { MapPin, Phone, Send, CheckCircle, AlertCircle } from "lucide-react"
 import { useRegion } from "@/components/region-provider"
 import {
-  company,
   contactTopics,
   phoneCountryCodes,
   type AirflowUnit,
@@ -47,7 +46,7 @@ function resolveTopicFromQuery(param: string | null): string {
 
 export function ContactPageClient() {
   const searchParams = useSearchParams()
-  const { region, activeRegion, indiaEnabled, isReady } = useRegion()
+  const { activeRegion } = useRegion()
 
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -74,14 +73,14 @@ export function ContactPageClient() {
 
   // Sync defaults from active region until the visitor edits them or URL overrides country
   useEffect(() => {
-    if (!isReady || hasUserChangedRegionFields) return
+    if (hasUserChangedRegionFields) return
     const countryParam = searchParams.get("country")
     if (!countryParam) {
       setProjectCountry(activeRegion.defaultCountry)
     }
     setPhoneCountryCode(activeRegion.defaultDialCode)
     setAirflowUnit(activeRegion.primaryAirflowUnit)
-  }, [activeRegion, isReady, hasUserChangedRegionFields, searchParams])
+  }, [activeRegion, hasUserChangedRegionFields, searchParams])
 
   // Pre-fill from URL query parameters (?topic=prokitchen&item=...&country=...)
   useEffect(() => {
@@ -157,15 +156,12 @@ export function ContactPageClient() {
     }
   }
 
-  const orderedMaps = indiaEnabled
-    ? region === "india"
-      ? [company.regions.india, company.regions.us]
-      : [company.regions.us, company.regions.india]
-    : [company.regions.us]
+  // Each regional site shows only its own office
+  const orderedMaps = [activeRegion]
 
-  const usCard = (
+  const officeCard = (
     <div
-      key="us-card"
+      key="office-card"
       className="bg-[#2B2D8E] rounded-2xl p-7 sm:p-8 text-white shadow-lg"
     >
       <h3 className="text-2xl font-bold mb-4">Contact Us</h3>
@@ -173,21 +169,21 @@ export function ContactPageClient() {
         <div className="flex items-start gap-3">
           <MapPin className="h-5 w-5 text-[#2ECC9A] shrink-0 mt-1" aria-hidden="true" />
           <div className="text-white/95 leading-relaxed">
-            <p className="font-semibold text-white">Climora Engimech LLC</p>
-            <p>155 Willowbrook Blvd, Ste 110 #8935</p>
-            <p>Wayne, NJ 07470</p>
-            <p>United States</p>
+            <p className="font-semibold text-white">{activeRegion.officeName}</p>
+            {activeRegion.addressLines.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <Phone className="h-5 w-5 text-[#2ECC9A] shrink-0" aria-hidden="true" />
           <a
-            href="tel:+12248067241"
-            aria-label="Call us: +1 224 806 7241 — Climora Engimech LLC"
+            href={activeRegion.phoneHref}
+            aria-label={`Call us: ${activeRegion.phoneDisplay} — ${activeRegion.officeName}`}
             className="font-semibold text-[#2ECC9A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
           >
-            Call us: +1 224 806 7241
+            Call us: {activeRegion.phoneDisplay}
           </a>
         </div>
 
@@ -200,41 +196,7 @@ export function ContactPageClient() {
     </div>
   )
 
-  const indiaCard = indiaEnabled ? (
-    <div
-      key="india-card"
-      className="bg-white dark:bg-[#161942] rounded-2xl p-7 sm:p-8 border border-[#2B2D8E]/15 dark:border-white/15 shadow-sm"
-    >
-      <h3 className="text-xl font-bold text-[#2B2D8E] dark:text-white mb-4">India</h3>
-      <div className="space-y-3 text-gray-700 dark:text-slate-200">
-        <div className="flex items-start gap-3">
-          <MapPin className="h-5 w-5 text-[#117A5A] dark:text-[#2ECC9A] shrink-0 mt-1" aria-hidden="true" />
-          <div className="text-sm leading-relaxed">
-            <p className="font-semibold text-[#2B2D8E] dark:text-white">
-              {company.regions.india.officeName}
-            </p>
-            {company.regions.india.addressLines.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Phone className="h-5 w-5 text-[#117A5A] dark:text-[#2ECC9A] shrink-0" aria-hidden="true" />
-          <a
-            href={company.regions.india.phoneHref}
-            aria-label={`Call us: ${company.regions.india.phoneDisplay} — ${company.regions.india.officeName}`}
-            className="text-sm font-semibold text-[#2B2D8E] dark:text-[#2ECC9A] hover:text-[#117A5A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A] rounded"
-          >
-            {`Call us: ${company.regions.india.phoneDisplay}`}
-          </a>
-        </div>
-      </div>
-    </div>
-  ) : null
-
-  const orderedCards =
-    indiaEnabled && region === "india" ? [indiaCard, usCard] : [usCard, indiaCard]
+  const orderedCards = [officeCard]
 
   return (
     <div className="bg-[#f8f9ff] dark:bg-[#0b0d26] transition-colors">
@@ -395,7 +357,7 @@ export function ContactPageClient() {
                         <Input
                           id="projectLocation"
                           name="projectLocation"
-                          placeholder="e.g., Newark, NJ or Pune, MH"
+                          placeholder={activeRegion.id === "india" ? "e.g., Pune, MH" : "e.g., Newark, NJ"}
                           value={projectLocation}
                           onChange={(e) => setProjectLocation(e.target.value)}
                         />

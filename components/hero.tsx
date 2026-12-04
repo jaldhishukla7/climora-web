@@ -18,7 +18,7 @@ const heroSlides = [
 export function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
-  const { indiaEnabled } = useRegion()
+  const { activeRegion, href } = useRegion()
 
   useEffect(() => {
     if (isPaused) return
@@ -79,7 +79,7 @@ export function Hero() {
                 <ChevronDown className="ml-2 h-5 w-5 group-hover:translate-y-1 transition-transform" />
               </Button>
             </Link>
-            <Link href="/contact">
+            <Link href={href("/contact")}>
               <Button
                 size="lg"
                 variant="outline"
@@ -91,9 +91,7 @@ export function Hero() {
             </Link>
           </div>
           <p className="mt-6 text-sm text-white/90 font-medium">
-            {indiaEnabled
-              ? "Headquartered in Wayne, New Jersey · Serving projects in the United States and India."
-              : "Headquartered in Wayne, New Jersey · Serving projects in the United States."}
+            {activeRegion.heroTagline}
           </p>
         </div>
 

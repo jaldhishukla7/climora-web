@@ -1,0 +1,51 @@
+# Region routing — one domain, two regional sites:
+#   /us/...  United States site (Wayne, NJ office only)
+#   /in/...  India site (Ahmedabad office only)
+#
+# These run at Netlify's CDN before Next.js, so visitors are sent to the
+# right region without a flash. `force = true` is required because "/"
+# also exists as a page (app/page.tsx is the client-side fallback).
+#
+# Country-based rules use 302 (not 301) so browsers don't cache them —
+# an Indian visitor who switches to the US site keeps that choice via links.
+
+# ---------- Bare domain ----------
+[[redirects]]
+  from = "/"
+  to = "/in"
+  status = 302
+  force = true
+  conditions = { Country = ["IN"] }
+
+[[redirects]]
+  from = "/"
+  to = "/us"
+  status = 302
+  force = true
+
+# ---------- Old URLs from before the split (keep shared/indexed links working) ----------
+[[redirects]]
+  from = "/contact"
+  to = "/in/contact"
+  status = 302
+  force = true
+  conditions = { Country = ["IN"] }
+
+[[redirects]]
+  from = "/contact"
+  to = "/us/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/*"
+  to = "/in/products/:splat"
+  status = 302
+  force = true
+  conditions = { Country = ["IN"] }
+
+[[redirects]]
+  from = "/products/*"
+  to = "/us/products/:splat"
+  status = 301
+  force = true

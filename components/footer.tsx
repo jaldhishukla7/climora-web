@@ -17,7 +17,7 @@ const quickLinks = [
 ]
 
 export function Footer() {
-  const { indiaEnabled } = useRegion()
+  const { activeRegion, href } = useRegion()
 
   return (
     <footer className="bg-[#1a1b4b] text-white">
@@ -25,7 +25,7 @@ export function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-12 gap-10">
           {/* Company Info */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3 mb-5">
+            <Link href={href("/")} className="inline-flex items-center gap-3 mb-5">
               <Image
                 src={company.logoPath}
                 alt="Climora Engimech LLC Logo"
@@ -39,7 +39,7 @@ export function Footer() {
               </div>
             </Link>
             <p className="text-white/80 text-sm leading-relaxed">
-              {indiaEnabled ? company.footerAboutDual : company.footerAboutUsOnly}
+              {activeRegion.footerAbout}
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export function Footer() {
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
-                    href={link.href}
+                    href={href(link.href)}
                     className="text-white/80 hover:text-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
                   >
                     {link.label}
@@ -67,7 +67,7 @@ export function Footer() {
               {footerProductLinks.map((product) => (
                 <li key={product.href}>
                   <Link
-                    href={product.href}
+                    href={href(product.href)}
                     className="text-white/80 hover:text-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
                   >
                     {product.label}
@@ -77,58 +77,30 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Offices Contact Block (US first, side by side with India on desktop, stacked on mobile) */}
+          {/* Office Contact Block — current region only */}
           <div className="lg:col-span-4">
-            <h3 className="text-base font-semibold mb-5 text-white">Offices</h3>
-            <div className={`grid gap-6 ${indiaEnabled ? "sm:grid-cols-2" : "grid-cols-1"}`}>
-              {/* United States (VERBATIM) */}
-              <div className="space-y-2.5 text-sm">
-                <h4 className="font-semibold text-[#2ECC9A]">United States</h4>
-                <div className="flex items-start gap-2.5 text-white/85">
-                  <MapPin className="h-4 w-4 text-[#2ECC9A] shrink-0 mt-1" aria-hidden="true" />
-                  <div>
-                    <p className="font-medium text-white">Climora Engimech LLC</p>
-                    <p>155 Willowbrook Blvd, Ste 110 #8935</p>
-                    <p>Wayne, NJ 07470</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#2ECC9A] shrink-0" aria-hidden="true" />
-                  <a
-                    href={company.regions.us.phoneHref}
-                    aria-label="Phone: +1 224 806 7241 — Call United States office"
-                    className="text-white/90 hover:text-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
-                  >
-                    Phone: +1 224 806 7241
-                  </a>
+            <h3 className="text-base font-semibold mb-5 text-white">Office</h3>
+            <div className="space-y-2.5 text-sm">
+              <h4 className="font-semibold text-[#2ECC9A]">{activeRegion.label}</h4>
+              <div className="flex items-start gap-2.5 text-white/85">
+                <MapPin className="h-4 w-4 text-[#2ECC9A] shrink-0 mt-1" aria-hidden="true" />
+                <div>
+                  <p className="font-medium text-white">{activeRegion.officeName}</p>
+                  {activeRegion.addressLines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
                 </div>
               </div>
-
-              {/* India */}
-              {indiaEnabled && (
-                <div className="space-y-2.5 text-sm">
-                  <h4 className="font-semibold text-[#2ECC9A]">India</h4>
-                  <div className="flex items-start gap-2.5 text-white/85">
-                    <MapPin className="h-4 w-4 text-[#2ECC9A] shrink-0 mt-1" aria-hidden="true" />
-                    <div>
-                      <p className="font-medium text-white">{company.regions.india.officeName}</p>
-                      {company.regions.india.addressLines.map((line) => (
-                        <p key={line}>{line}</p>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2.5">
-                    <Phone className="h-4 w-4 text-[#2ECC9A] shrink-0" aria-hidden="true" />
-                    <a
-                      href={company.regions.india.phoneHref}
-                      aria-label={`Phone: ${company.regions.india.phoneDisplay} — Call India office`}
-                      className="text-white/90 hover:text-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
-                    >
-                      Phone: {company.regions.india.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-              )}
+              <div className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 text-[#2ECC9A] shrink-0" aria-hidden="true" />
+                <a
+                  href={activeRegion.phoneHref}
+                  aria-label={`Phone: ${activeRegion.phoneDisplay} — Call ${activeRegion.label} office`}
+                  className="text-white/90 hover:text-[#2ECC9A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
+                >
+                  Phone: {activeRegion.phoneDisplay}
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Sora, DM_Sans, Space_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
-import { RegionProvider } from "@/components/region-provider"
-import { SITE_URL, buildAbsoluteUrl, company } from "@/lib/site-config"
+import { SITE_URL, company } from "@/lib/site-config"
 import "./globals.css"
 
 const sora = Sora({
@@ -22,13 +21,12 @@ const spaceMono = Space_Mono({
 })
 
 const defaultTitle = `${company.legalName} | Commercial HVAC & ProKitchen Equipment`
-const defaultDescription =
-  "Climora Engimech LLC supplies commercial HVAC, air handling, cleanroom, ventilation, and Climora ProKitchen commercial kitchen equipment in the United States and India. Quoted on request."
 
+// Region-specific description, canonical, hreflang, OG locale and JSON-LD
+// are set in app/[region]/layout.tsx and each page's generateMetadata.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: defaultTitle,
-  description: defaultDescription,
   keywords: [
     "Climora Engimech LLC",
     "Climora ProKitchen",
@@ -40,9 +38,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: company.legalName }],
   creator: company.legalName,
-  alternates: {
-    canonical: SITE_URL,
-  },
   icons: {
     icon: [
       {
@@ -52,29 +47,6 @@ export const metadata: Metadata = {
     ],
     apple: company.logoPath,
   },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    alternateLocale: ["en_IN"],
-    url: SITE_URL,
-    siteName: company.legalName,
-    title: defaultTitle,
-    description: defaultDescription,
-    images: [
-      {
-        url: company.logoPath,
-        width: 512,
-        height: 512,
-        alt: `${company.legalName} Logo`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: defaultTitle,
-    description: defaultDescription,
-    images: [company.logoPath],
-  },
 }
 
 export const viewport: Viewport = {
@@ -83,52 +55,11 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
-function buildOrganizationJsonLd() {
-  const org: Record<string, unknown> = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: company.legalName,
-    url: SITE_URL,
-    logo: buildAbsoluteUrl(company.logoPath),
-    telephone: company.regions.us.phoneDisplay,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "155 Willowbrook Blvd, Ste 110 #8935",
-      addressLocality: "Wayne",
-      addressRegion: "NJ",
-      postalCode: "07470",
-      addressCountry: "US",
-    },
-  }
-
-  if (company.regions.india.enabled) {
-    org.department = [
-      {
-        "@type": "Organization",
-        name: company.regions.india.officeName,
-        telephone: company.regions.india.phoneDisplay,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "13, Maruti Estate, Rd Number 52, GIDC Odhav",
-          addressLocality: "Ahmedabad",
-          addressRegion: "GJ",
-          postalCode: "382415",
-          addressCountry: "IN",
-        },
-      },
-    ]
-  }
-
-  return org
-}
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const organizationJsonLd = buildOrganizationJsonLd()
-
   return (
     <html
       lang="en"
@@ -137,10 +68,6 @@ export default function RootLayout({
     >
       <head>
         <link rel="preload" as="image" href="/images/hero-hvac.jpg" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
       </head>
       <body className="font-sans antialiased bg-white text-foreground dark:bg-[#0b0d26] dark:text-slate-100 transition-colors duration-200">
         <ThemeProvider
@@ -149,7 +76,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <RegionProvider>{children}</RegionProvider>
+          {children}
         </ThemeProvider>
       </body>
     </html>

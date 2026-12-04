@@ -1,42 +1,28 @@
-import type { Metadata } from "next"
-import { SITE_URL, company } from "@/lib/site-config"
-import { Navbar } from "@/components/navbar"
-import { Hero } from "@/components/hero"
-import { About } from "@/components/about"
-import { Products } from "@/components/products"
-import { ProKitchenTeaser } from "@/components/prokitchen-teaser"
-import { Industries } from "@/components/industries"
-import { Sustainability } from "@/components/sustainability"
-import { WhyClimora } from "@/components/why-climora"
-import { WhereWeWork } from "@/components/where-we-work"
-import { Footer } from "@/components/footer"
-import { FloatingContact } from "@/components/floating-contact"
+"use client"
 
-export const metadata: Metadata = {
-  title: `${company.legalName} | Commercial HVAC & Climora ProKitchen`,
-  description:
-    "Commercial HVAC equipment and Climora ProKitchen commercial kitchen packages from Climora Engimech LLC, serving projects in the United States and India. Quoted on request.",
-  alternates: {
-    canonical: SITE_URL,
-  },
-}
+import { useEffect } from "react"
+import { useRouter } from "next/navigation"
+import { detectDefaultRegionSlug } from "@/components/region-provider"
 
-export default function Home() {
+/**
+ * Entry page for the bare domain ("/").
+ *
+ * On Netlify, netlify.toml redirects "/" by visitor country at the CDN before
+ * this page is ever served. This page is the fallback (local dev, or if the
+ * geo redirect is bypassed): it picks a region from the saved choice,
+ * timezone or browser language, then replaces the URL with /us or /in.
+ */
+export default function RootRedirect() {
+  const router = useRouter()
+
+  useEffect(() => {
+    const slug = detectDefaultRegionSlug()
+    router.replace(`/${slug}${window.location.hash}`)
+  }, [router])
+
   return (
-    <div className="relative min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <Hero />
-        <About />
-        <Products />
-        <ProKitchenTeaser />
-        <Industries />
-        <Sustainability />
-        <WhyClimora />
-        <WhereWeWork />
-      </main>
-      <Footer />
-      <FloatingContact />
-    </div>
+    <main className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0b0d26]">
+      <p className="text-[#2B2D8E] dark:text-white font-medium">Loading Climora…</p>
+    </main>
   )
 }

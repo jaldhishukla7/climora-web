@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { useRegion } from "@/components/region-provider"
 import {
   Wind,
   Droplets,
@@ -111,6 +112,7 @@ const hvacProducts: ProductCardItem[] = [
 ]
 
 export function Products() {
+  const { href } = useRegion()
   return (
     <section
       id="products"
@@ -148,7 +150,7 @@ export function Products() {
               return (
                 <Link
                   key={product.slug}
-                  href={`/products/${product.slug}`}
+                  href={href(`/products/${product.slug}`)}
                   className={`group relative bg-white dark:bg-[#161942] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-gray-100 dark:border-white/10 transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A] ${
                     isWideRow ? "lg:col-span-2 lg:flex-row" : ""
                   }`}
@@ -210,7 +212,7 @@ export function Products() {
           </div>
 
           <Link
-            href="/products/climora-prokitchen"
+            href={href("/products/climora-prokitchen")}
             className="group relative bg-[#1a1b4b] dark:bg-[#161942] border border-transparent dark:border-white/15 text-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 grid lg:grid-cols-12 items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A]"
           >
             <div className="lg:col-span-6 relative min-h-[260px] bg-[#1a1b4b] overflow-hidden">

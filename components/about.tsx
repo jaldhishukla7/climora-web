@@ -5,7 +5,7 @@ import { Lightbulb, Target, Users, MapPin, FileCheck2 } from "lucide-react"
 import { useRegion } from "@/components/region-provider"
 
 export function About() {
-  const { indiaEnabled } = useRegion()
+  const { activeRegion } = useRegion()
 
   return (
     <section
@@ -52,14 +52,12 @@ export function About() {
               <div className="flex items-center gap-3 text-[#2B2D8E] dark:text-white font-semibold text-sm sm:text-base">
                 <MapPin className="h-5 w-5 text-[#117A5A] dark:text-[#2ECC9A] shrink-0" aria-hidden="true" />
                 <span>
-                  {indiaEnabled
-                    ? "Offices: Wayne, NJ (US) and Ahmedabad (India)"
-                    : "Office: Wayne, NJ (US)"}
+                  {activeRegion.aboutOfficeLine}
                 </span>
               </div>
               <div className="flex items-center gap-3 text-[#2B2D8E] dark:text-white font-semibold text-sm sm:text-base">
                 <FileCheck2 className="h-5 w-5 text-[#117A5A] dark:text-[#2ECC9A] shrink-0" aria-hidden="true" />
-                <span>Engineered to project-specific submittals</span>
+                <span>Engineered to project</span>
               </div>
             </div>
 

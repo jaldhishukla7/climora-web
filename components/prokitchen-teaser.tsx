@@ -5,8 +5,10 @@ import { ArrowRight } from "lucide-react"
 import { prokitchenTeaser } from "@/lib/prokitchen-data"
 import { ProKitchenImage } from "@/components/prokitchen-image"
 import { RegionCallButton } from "@/components/region-call-button"
+import { useRegion } from "@/components/region-provider"
 
 export function ProKitchenTeaser() {
+  const { href } = useRegion()
   return (
     <section
       id="prokitchen"
@@ -41,7 +43,7 @@ export function ProKitchenTeaser() {
           {prokitchenTeaser.featuredPhotos.map((photo) => (
             <Link
               key={photo.name}
-              href="/products/climora-prokitchen"
+              href={href("/products/climora-prokitchen")}
               className="group bg-white dark:bg-[#161942] rounded-2xl border border-gray-200 dark:border-white/15 p-3 shadow-sm hover:shadow-md transition-all flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A]"
             >
               <div className="relative aspect-square w-full bg-white rounded-xl overflow-hidden mb-2.5">
@@ -63,7 +65,7 @@ export function ProKitchenTeaser() {
         {/* CTAs */}
         <div className="flex flex-wrap items-center gap-4">
           <Link
-            href="/products/climora-prokitchen"
+            href={href("/products/climora-prokitchen")}
             className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2B2D8E] hover:bg-[#4A4CC8] dark:bg-white dark:text-[#1a1b4b] dark:hover:bg-slate-100 text-white font-semibold rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] focus-visible:ring-offset-2"
           >
             <span>Explore ProKitchen</span>

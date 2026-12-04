@@ -1,54 +1,84 @@
 "use client"
 
-import { createContext, useContext, useEffect, useMemo, useState } from "react"
-import { company, type RegionConfig, type RegionKey } from "@/lib/site-config"
+import { createContext, useContext, useMemo } from "react"
+import {
+  company,
+  getRegionBySlug,
+  withRegion,
+  type RegionConfig,
+  type RegionKey,
+  type RegionSlug,
+} from "@/lib/site-config"
 
-const STORAGE_KEY = "climora-region"
+export const REGION_STORAGE_KEY = "climora-region"
 
 interface RegionContextValue {
+  /** "us" | "india" */
   region: RegionKey
-  setRegion: (next: RegionKey) => void
+  /** URL segment: "us" | "in" */
+  slug: RegionSlug
   activeRegion: RegionConfig
-  indiaEnabled: boolean
-  isReady: boolean
+  /** Prefix a region-neutral path with the current region: href("/contact") -> "/in/contact" */
+  href: (path: string) => string
 }
 
 const RegionContext = createContext<RegionContextValue>({
   region: "us",
-  setRegion: () => {},
+  slug: "us",
   activeRegion: company.regions.us,
-  indiaEnabled: company.regions.india.enabled,
-  isReady: false,
+  href: (path) => withRegion(path, "us"),
 })
 
-function detectDefaultRegion(): RegionKey {
-  if (!company.regions.india.enabled) {
-    return "us"
-  }
-
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (saved === "us" || saved === "india") {
-      return saved
+/**
+ * Region now comes from the URL (/us/... or /in/...), passed down by app/[region]/layout.tsx.
+ * No client-side detection here — that only happens once, on the bare "/" entry page.
+ */
+export function RegionProvider({
+  slug,
+  children,
+}: {
+  slug: RegionSlug
+  children: React.ReactNode
+}) {
+  const value = useMemo<RegionContextValue>(() => {
+    const activeRegion = getRegionBySlug(slug) ?? company.regions.us
+    return {
+      region: activeRegion.id,
+      slug: activeRegion.slug,
+      activeRegion,
+      href: (path: string) => withRegion(path, activeRegion.slug),
     }
+  }, [slug])
+
+  return <RegionContext.Provider value={value}>{children}</RegionContext.Provider>
+}
+
+export function useRegion() {
+  return useContext(RegionContext)
+}
+
+/**
+ * Best-guess region for a visitor landing on "/" without a region in the URL.
+ * Order: saved choice -> timezone -> browser language -> US.
+ */
+export function detectDefaultRegionSlug(): RegionSlug {
+  try {
+    const saved = window.localStorage.getItem(REGION_STORAGE_KEY)
+    if (saved === "us" || saved === "in") return saved
   } catch {
     // localStorage may be unavailable in restricted environments
   }
 
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone
-    if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") {
-      return "india"
-    }
+    if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") return "in"
   } catch {
     // Ignore Intl errors
   }
 
   try {
     const lang = (navigator.language || "").toLowerCase()
-    if (lang === "en-in" || lang === "hi" || lang.startsWith("hi-")) {
-      return "india"
-    }
+    if (lang === "en-in" || lang === "hi" || lang.startsWith("hi-")) return "in"
   } catch {
     // Ignore navigator errors
   }
@@ -56,41 +86,11 @@ function detectDefaultRegion(): RegionKey {
   return "us"
 }
 
-export function RegionProvider({ children }: { children: React.ReactNode }) {
-  const indiaEnabled = company.regions.india.enabled
-  const [region, setRegionState] = useState<RegionKey>("us")
-  const [isReady, setIsReady] = useState(false)
-
-  useEffect(() => {
-    setRegionState(detectDefaultRegion())
-    setIsReady(true)
-  }, [])
-
-  const setRegion = (next: RegionKey) => {
-    const resolved: RegionKey = indiaEnabled ? next : "us"
-    setRegionState(resolved)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, resolved)
-    } catch {
-      // Ignore storage failures
-    }
+/** Remember the visitor's explicit region choice (used by the region switcher). */
+export function rememberRegion(slug: RegionSlug) {
+  try {
+    window.localStorage.setItem(REGION_STORAGE_KEY, slug)
+  } catch {
+    // Ignore storage failures
   }
-
-  const value = useMemo<RegionContextValue>(() => {
-    const activeRegion =
-      region === "india" && indiaEnabled ? company.regions.india : company.regions.us
-    return {
-      region: activeRegion.id,
-      setRegion,
-      activeRegion,
-      indiaEnabled,
-      isReady,
-    }
-  }, [region, indiaEnabled, isReady])
-
-  return <RegionContext.Provider value={value}>{children}</RegionContext.Provider>
-}
-
-export function useRegion() {
-  return useContext(RegionContext)
 }

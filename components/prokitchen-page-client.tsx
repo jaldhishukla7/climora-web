@@ -18,7 +18,7 @@ const stickyNavItems = [
 ]
 
 export function ProKitchenPageClient() {
-  const { activeRegion } = useRegion()
+  const { activeRegion, href } = useRegion()
   const [activeId, setActiveId] = useState<string>(prokitchenCategories[0].id)
   const navRef = useRef<HTMLElement | null>(null)
   const chipRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
@@ -79,11 +79,11 @@ export function ProKitchenPageClient() {
 
         <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-white/80 text-xs mb-4">
-            <Link href="/" className="hover:text-[#2ECC9A] transition-colors">
+            <Link href={href("/")} className="hover:text-[#2ECC9A] transition-colors">
               Home
             </Link>
             <ChevronRight size={12} aria-hidden="true" />
-            <Link href="/#products" className="hover:text-[#2ECC9A] transition-colors">
+            <Link href={href("/#products")} className="hover:text-[#2ECC9A] transition-colors">
               Products
             </Link>
             <ChevronRight size={12} aria-hidden="true" />
@@ -133,7 +133,7 @@ export function ProKitchenPageClient() {
             </a>
             , or{" "}
             <Link
-              href="/contact?topic=prokitchen"
+              href={href("/contact?topic=prokitchen")}
               className="text-[#2B2D8E] dark:text-[#2ECC9A] underline font-semibold hover:text-[#117A5A] dark:hover:text-white"
             >
               use the contact form
@@ -192,7 +192,7 @@ export function ProKitchenPageClient() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {category.items.map((item) => {
-                const quoteUrl = `/contact?topic=prokitchen&item=${encodeURIComponent(item.name)}`
+                const quoteUrl = href(`/contact?topic=prokitchen&item=${encodeURIComponent(item.name)}`)
                 return (
                   <article
                     key={`${category.id}-${item.name}`}
@@ -311,7 +311,7 @@ export function ProKitchenPageClient() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                href="/contact?topic=prokitchen"
+                href={href("/contact?topic=prokitchen")}
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#2B2D8E] hover:bg-[#f8f9ff] font-semibold rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2B2D8E]"
               >
                 <span>{prokitchenLayoutSection.cta.buttonLabel}</span>
