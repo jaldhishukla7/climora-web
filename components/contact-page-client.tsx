@@ -38,6 +38,10 @@ function resolveTopicFromQuery(param: string | null): string {
     case "dehumidifiers":
     case "dehumidifiers, clean rooms & scrubbers":
       return "Dehumidifiers, clean rooms & scrubbers"
+    case "biogas":
+    case "biogas-dryers":
+    case "biogas dehumidifiers & dryers":
+      return "Biogas dehumidifiers & dryers"
     case "other":
     case "other / not sure yet":
       return "Other / not sure yet"

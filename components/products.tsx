@@ -17,6 +17,9 @@ import {
   ArrowRight,
   ChefHat,
   Armchair,
+  Flame,
+  ThermometerSnowflake,
+  Zap,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { ProKitchenImage } from "@/components/prokitchen-image"
@@ -112,6 +115,91 @@ const hvacProducts: ProductCardItem[] = [
   },
 ]
 
+const biogasProducts: ProductCardItem[] = [
+  {
+    icon: ThermometerSnowflake,
+    title: "Biogas Dehumidifier – Refrigerated Type",
+    description:
+      "Single-skid stainless steel refrigerated dehumidifier removing biogas moisture to protect gas engines from corrosion and cavitation.",
+    image: "/images/products/biogas-dehumidifier-refrigerated.jpg",
+    slug: "biogas-dehumidifier-refrigerated-type",
+  },
+  {
+    icon: Flame,
+    title: "Biogas Dryer – Heatless Type",
+    description:
+      "Fully automatic twin-tower molecular sieve desiccant dryer achieving -40°C dew point for CBG plants and biogas pipelines.",
+    image: "/images/products/biogas-dryer-heatless.jpg",
+    slug: "biogas-dryer-heatless-type",
+  },
+  {
+    icon: Zap,
+    title: "Biogas Dryer – Externally Heated Type",
+    description:
+      "Advanced externally heated twin-tower biogas dryer using dry hot biogas regeneration for dew points down to -60°C with very low purge loss.",
+    image: "/images/products/biogas-dryer-externally-heated.jpg",
+    slug: "biogas-dryer-externally-heated-type",
+  },
+]
+
+function ProductCard({
+  product,
+  href,
+  isWideRow = false,
+  imageHeightClass = "h-44 w-full",
+  sizes,
+}: {
+  product: ProductCardItem
+  href: (path: string) => string
+  isWideRow?: boolean
+  imageHeightClass?: string
+  sizes: string
+}) {
+  const Icon = product.icon
+  return (
+    <Link
+      href={href(`/products/${product.slug}`)}
+      className={`group relative bg-white dark:bg-[#161942] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-gray-100 dark:border-white/10 transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A] ${
+        isWideRow ? "lg:col-span-2 lg:flex-row" : ""
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden bg-[#1a1b4b] shrink-0 ${
+          isWideRow ? "h-48 lg:h-auto lg:w-52 xl:w-60" : imageHeightClass
+        }`}
+      >
+        <Image
+          src={product.image}
+          alt={product.title}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          sizes={sizes}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b4b]/80 to-transparent" />
+        <div className="absolute bottom-3.5 left-3.5">
+          <div className="w-10 h-10 rounded-full bg-[#2ECC9A] flex items-center justify-center shadow-lg">
+            <Icon className="h-5 w-5 text-[#1a1b4b]" aria-hidden="true" />
+          </div>
+        </div>
+      </div>
+      <div className="p-5 flex-1 flex flex-col justify-between">
+        <div>
+          <h4 className="text-lg font-bold text-[#2B2D8E] dark:text-white mb-2 group-hover:text-[#4A4CC8] dark:group-hover:text-[#2ECC9A] transition-colors">
+            {product.title}
+          </h4>
+          <p className="text-gray-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
+            {product.description}
+          </p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#117A5A] dark:text-[#2ECC9A] group-hover:gap-2.5 transition-all">
+          <span>View Details</span>
+          <ArrowRight size={14} aria-hidden="true" />
+        </span>
+      </div>
+    </Link>
+  )
+}
+
 export function Products() {
   const { href } = useRegion()
   return (
@@ -125,12 +213,12 @@ export function Products() {
             Our Solutions
           </span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#2B2D8E] dark:text-white mt-3 mb-5 text-balance">
-            Comprehensive HVAC, Kitchen &amp; Urban Furniture Range
+            Comprehensive HVAC, Biogas, Kitchen &amp; Urban Furniture Range
           </h2>
           <p className="text-gray-600 dark:text-slate-300 text-lg max-w-3xl mx-auto text-pretty">
-            From precision air handling and cleanroom systems to Climora ProKitchen commercial
-            kitchen equipment and Climora ClinoX metal urban furniture. Every product is quoted on
-            request.
+            From precision air handling, cleanroom systems, and biogas dehumidifiers &amp; dryers
+            to Climora ProKitchen commercial kitchen equipment and Climora ClinoX metal urban
+            furniture. Every product is quoted on request.
           </p>
         </div>
 
@@ -147,62 +235,49 @@ export function Products() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {hvacProducts.map((product, index) => {
-              const Icon = product.icon
               const isWideRow = index >= 8
               return (
-                <Link
+                <ProductCard
                   key={product.slug}
-                  href={href(`/products/${product.slug}`)}
-                  className={`group relative bg-white dark:bg-[#161942] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border border-gray-100 dark:border-white/10 transition-all duration-300 flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A] ${
-                    isWideRow ? "lg:col-span-2 lg:flex-row" : ""
-                  }`}
-                >
-                  <div
-                    className={`relative overflow-hidden bg-[#1a1b4b] shrink-0 ${
-                      isWideRow
-                        ? "h-48 lg:h-auto lg:w-52 xl:w-60"
-                        : "h-44 w-full"
-                    }`}
-                  >
-                    <Image
-                      src={product.image}
-                      alt={product.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes={
-                        isWideRow
-                          ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 240px"
-                          : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      }
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1a1b4b]/80 to-transparent" />
-                    <div className="absolute bottom-3.5 left-3.5">
-                      <div className="w-10 h-10 rounded-full bg-[#2ECC9A] flex items-center justify-center shadow-lg">
-                        <Icon className="h-5 w-5 text-[#1a1b4b]" aria-hidden="true" />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h4 className="text-lg font-bold text-[#2B2D8E] dark:text-white mb-2 group-hover:text-[#4A4CC8] dark:group-hover:text-[#2ECC9A] transition-colors">
-                        {product.title}
-                      </h4>
-                      <p className="text-gray-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
-                        {product.description}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#117A5A] dark:text-[#2ECC9A] group-hover:gap-2.5 transition-all">
-                      <span>View Details</span>
-                      <ArrowRight size={14} aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
+                  product={product}
+                  href={href}
+                  isWideRow={isWideRow}
+                  sizes={
+                    isWideRow
+                      ? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 240px"
+                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  }
+                />
               )
             })}
           </div>
         </div>
 
-        {/* Group 2: Commercial Kitchens */}
+        {/* Group 2: Biogas Dehumidifiers & Dryers */}
+        <div className="mb-16">
+          <div className="flex items-center justify-between border-b border-gray-200 dark:border-white/15 pb-3 mb-8">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#2B2D8E] dark:text-white">
+              Biogas Dehumidifiers &amp; Dryers
+            </h3>
+            <span className="text-xs sm:text-sm font-medium text-gray-600 dark:text-slate-300">
+              3 Equipment Solutions
+            </span>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {biogasProducts.map((product) => (
+              <ProductCard
+                key={product.slug}
+                product={product}
+                href={href}
+                imageHeightClass="h-52 w-full"
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Group 3: Commercial Kitchens */}
         <div>
           <div className="flex items-center justify-between border-b border-gray-200 dark:border-white/15 pb-3 mb-8">
             <h3 className="text-xl sm:text-2xl font-bold text-[#2B2D8E] dark:text-white">
@@ -251,7 +326,7 @@ export function Products() {
           </Link>
         </div>
 
-        {/* Group 3: Metal Urban Furniture (Climora ClinoX) */}
+        {/* Group 4: Metal Urban Furniture (Climora ClinoX) */}
         <div className="mt-16">
           <div className="flex items-center justify-between border-b border-gray-200 dark:border-white/15 pb-3 mb-8">
             <h3 className="text-xl sm:text-2xl font-bold text-[#2B2D8E] dark:text-white">

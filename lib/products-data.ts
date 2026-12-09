@@ -619,6 +619,179 @@ export const allProducts: ProductData[] = [
       },
     ],
   },
+  {
+    slug: "biogas-dehumidifier-refrigerated-type",
+    title: "Biogas Dehumidifier – Refrigerated Type",
+    overviewHeading: "What is a Refrigerated Biogas Dehumidifier?",
+    tagline: "Moisture removal and engine protection for raw biogas streams",
+    description:
+      "Refrigerated biogas dehumidifiers engineered to condense and remove water vapor from raw biogas before it enters gas engines, protecting against corrosion and cavitation while improving combustion quality.",
+    longDescription:
+      "Climora's Refrigerated Biogas Dehumidifier lowers the inlet biogas temperature to a controlled level to condense and trap entrained water vapor before the gas enters a gas engine or downstream conditioning stage. By removing excess moisture early, it protects engines from corrosion and cavitation, extends equipment service life, and improves biogas combustion quality. Built in stainless steel as a fully automatic, single skid-mounted unit with air-cooled or water-cooled condenser options, it delivers reliable drying with very low pressure drop.",
+    image: "/images/products/biogas-dehumidifier-refrigerated.jpg",
+    features: [
+      "Air-cooled and water-cooled condenser options",
+      "Fully automatic, single skid-mounted design for easy installation",
+      "Dew point up to 3°C (ATM)",
+      "Very low gas-side pressure drop",
+      "Protects gas engines from corrosion and cavitation",
+      "Non-ozone-depleting refrigerant system",
+      "Stainless steel (SS) construction for corrosive biogas service",
+      "Low operational and maintenance cost with user-friendly controls",
+      "Safe and reliable continuous operation",
+    ],
+    specifications: [
+      { label: "Operation", value: "Automatic" },
+      { label: "Design", value: "Customized" },
+      { label: "Capacity", value: "300 to 2,000 Nm³/hr" },
+      { label: "Operating Pressure", value: "0.1 to 0.3 kg/cm²(g)" },
+      { label: "Inlet Biogas Temperature", value: "Up to 40°C" },
+      { label: "Outlet Relative Humidity", value: "Less than 60%" },
+      { label: "Dew Point", value: "Up to 3°C (ATM)" },
+      { label: "Condenser Type", value: "Water Cooled / Air Cooled" },
+      { label: "Material of Construction (MOC)", value: "Stainless Steel" },
+      { label: "Pricing", value: "Quoted on request" },
+    ],
+    applications: [
+      "Sugar industries & distilleries",
+      "Breweries & wineries",
+      "Dehydration of landfill gas",
+      "Wastewater & sewage treatment plants",
+      "Biogas gas engines & power generation",
+      "Organic waste-to-energy plants",
+    ],
+    benefits: [
+      {
+        title: "Protects Gas Engines",
+        description:
+          "Removes condensed water vapor before biogas enters engines, extending engine lifespan by preventing corrosion and cavitation.",
+      },
+      {
+        title: "Better Combustion Quality",
+        description:
+          "Delivers drier biogas (< 60% RH) for cleaner, more stable combustion efficiency across gas engines and boilers.",
+      },
+      {
+        title: "Single-Skid Simplicity",
+        description:
+          "Fully automatic, single skid-mounted stainless steel package reduces installation effort and ongoing maintenance costs.",
+      },
+    ],
+  },
+  {
+    slug: "biogas-dryer-heatless-type",
+    title: "Biogas Dryer – Heatless Type",
+    overviewHeading: "What is a Heatless Type Biogas Dryer?",
+    tagline: "Twin-tower molecular sieve drying for CBG and industrial biogas",
+    description:
+      "Desiccant-based twin-tower heatless biogas dryers utilizing special-grade molecular sieves to achieve low dew points down to -40°C for CBG bottling and pipeline protection.",
+    longDescription:
+      "Biogas must be dried thoroughly because water in liquid or vapor form causes corrosion, cavitation, and freezing in pipelines and downstream equipment, and a low dew point is essential before filling Compressed Bio-Gas (CBG) into cylinders. Climora's Heatless Biogas Dryer is a twin-tower desiccant system packed with special-grade molecular sieves. While one tower performs adsorption drying, the second tower regenerates on a timed cycle, ensuring uninterrupted, fully automatic dry biogas output.",
+    image: "/images/products/biogas-dryer-heatless.jpg",
+    features: [
+      "Suitable for all types of biogas",
+      "Twin-tower desiccant design with special-grade molecular sieves",
+      "Fully automatic cycle operation",
+      "Single skid-mounted assembly for easy installation",
+      "Dew point achievement up to -40°C (ATM)",
+      "Quick dew point achievement on start-up",
+      "Low operational and maintenance cost",
+      "User-friendly operation, safe and reliable performance",
+    ],
+    specifications: [
+      { label: "Operation", value: "Automatic" },
+      { label: "Design", value: "Customized" },
+      { label: "Capacity", value: "200 to 3,000 Nm³/hr" },
+      { label: "Operating Pressure", value: "5 to 15 kg/cm²(g)" },
+      { label: "Inlet Biogas Temperature", value: "Up to 30°C" },
+      { label: "Dew Point", value: "-40°C (ATM)" },
+      { label: "Type", value: "Twin Tower (Molecular Sieve Desiccant)" },
+      { label: "Installation", value: "Single Skid Mounted" },
+      { label: "Pricing", value: "Quoted on request" },
+    ],
+    applications: [
+      "Compressed Bio-Gas (CBG) plants",
+      "Sugar industries",
+      "Breweries & wineries",
+      "Dehumidification of landfill gas",
+      "Wastewater treatment plants",
+      "Industrial biogas distribution pipelines",
+    ],
+    benefits: [
+      {
+        title: "CBG-Grade Dew Point (-40°C)",
+        description:
+          "Reaches low dew points rapidly to prevent freezing, corrosion, and moisture carry-over prior to CBG cylinder filling.",
+      },
+      {
+        title: "Uninterrupted Twin-Tower Cycle",
+        description:
+          "Alternating drying and regeneration towers deliver continuous dry biogas automatically per the preset time cycle.",
+      },
+      {
+        title: "Simple & Low Maintenance",
+        description:
+          "The straightforward heatless desiccant architecture keeps operational overhead and routine service minimal.",
+      },
+    ],
+  },
+  {
+    slug: "biogas-dryer-externally-heated-type",
+    title: "Biogas Dryer – Externally Heated Type",
+    overviewHeading: "What is an Externally Heated Biogas Dryer?",
+    tagline: "Deep dew point desiccant drying with ultra-low biogas purge loss",
+    description:
+      "Advanced twin-tower externally heated desiccant biogas dryers using dry hot biogas regeneration to achieve dew points down to -60°C with very low purge loss.",
+    longDescription:
+      "Climora's Externally Heated Biogas Dryer is an advanced, improvised twin-tower desiccant system equipped with an external pre-installed heater. Designed to meet strict low-dew-point requirements for Compressed Bio-Gas (CBG) and industrial pipelines while preserving gas yield, it regenerates the desiccant bed using dry, hot biogas—dramatically reducing biogas purge loss compared to standard heatless dryers and achieving dew points down to -60°C (ATM) with consistent performance.",
+    image: "/images/products/biogas-dryer-externally-heated.jpg",
+    features: [
+      "Suitable for all types of biogas",
+      "Twin-tower desiccant dryer with external pre-installed heater",
+      "Desiccant regeneration via dry hot biogas",
+      "Very low biogas purge loss compared to heatless dryers",
+      "Dew point achievement up to -60°C (ATM)",
+      "Fully automatic operation & single skid-mounted installation",
+      "Quick dew point achievement & consistent performance",
+      "Low operational cost, user-friendly maintenance, safe and reliable",
+    ],
+    specifications: [
+      { label: "Operation", value: "Automatic" },
+      { label: "Design", value: "Customized" },
+      { label: "Capacity", value: "200 to 3,000 Nm³/hr" },
+      { label: "Operating Pressure", value: "5 to 15 kg/cm²(g)" },
+      { label: "Inlet Biogas Temperature", value: "Up to 30°C" },
+      { label: "Dew Point", value: "-40°C (-60°C possible on request)" },
+      { label: "Type", value: "Twin Tower with External Heater" },
+      { label: "Purge Loss", value: "Very Low (Hot Biogas Regeneration)" },
+      { label: "Pricing", value: "Quoted on request" },
+    ],
+    applications: [
+      "Compressed Bio-Gas (CBG) plants",
+      "Sugar industries",
+      "Breweries & wineries",
+      "Dehumidification of landfill gas",
+      "Wastewater treatment plants",
+      "High-efficiency biogas upgrading lines",
+    ],
+    benefits: [
+      {
+        title: "Very Low Biogas Purge Loss",
+        description:
+          "Regenerating desiccant with externally heated dry biogas minimizes gas loss and maximizes net CBG output.",
+      },
+      {
+        title: "Deep Dew Point Performance",
+        description:
+          "Achieves -40°C standard and up to -60°C atmospheric dew point on request for demanding CBG and pipeline standards.",
+      },
+      {
+        title: "Consistent Automated Duty",
+        description:
+          "Single skid-mounted package with automatic cycling delivers stable, low-maintenance drying under continuous plant operation.",
+      },
+    ],
+  },
 ]
 
 export function getProductBySlug(slug: string): ProductData | undefined {

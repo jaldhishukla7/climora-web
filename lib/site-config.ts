@@ -209,6 +209,15 @@ export const footerProductLinks = [
   { href: "/products/exhaust-units", label: "Exhaust Units" },
   { href: "/products/air-washer-units", label: "Air Washer Units" },
   { href: "/products/clean-room-systems", label: "Clean Room Systems" },
+  {
+    href: "/products/biogas-dehumidifier-refrigerated-type",
+    label: "Biogas Dehumidifier (Refrigerated)",
+  },
+  { href: "/products/biogas-dryer-heatless-type", label: "Biogas Dryer (Heatless)" },
+  {
+    href: "/products/biogas-dryer-externally-heated-type",
+    label: "Biogas Dryer (Externally Heated)",
+  },
   { href: "/products/climora-prokitchen", label: "Climora ProKitchen" },
   { href: "/products/clinox", label: "Climora ClinoX" },
 ]
@@ -218,6 +227,7 @@ export const contactTopics = [
   "Ventilation & exhaust units",
   "Air washer / evaporative cooling",
   "Dehumidifiers, clean rooms & scrubbers",
+  "Biogas dehumidifiers & dryers",
   "Commercial kitchen - Climora ProKitchen",
   "Metal urban furniture - Climora ClinoX",
   "Other / not sure yet",

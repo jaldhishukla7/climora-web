@@ -36,6 +36,10 @@ function getContactTopicParam(slug: string): string {
     case "clean-room-systems":
     case "industrial-scrubbers":
       return "dehumidifiers"
+    case "biogas-dehumidifier-refrigerated-type":
+    case "biogas-dryer-heatless-type":
+    case "biogas-dryer-externally-heated-type":
+      return "biogas"
     default:
       return "other"
   }
