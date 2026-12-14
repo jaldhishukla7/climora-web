@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Sora, DM_Sans, Space_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
-import { SITE_URL, company } from "@/lib/site-config"
+import { SITE_URL, buildAbsoluteUrl, company } from "@/lib/site-config"
 import "./globals.css"
 
 const sora = Sora({
@@ -22,14 +22,17 @@ const spaceMono = Space_Mono({
 
 const defaultTitle = `${company.legalName} | Commercial HVAC & ProKitchen Equipment`
 
-// Region-specific description, canonical, hreflang, OG locale and JSON-LD
-// are set in app/[region]/layout.tsx and each page's generateMetadata.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: defaultTitle,
+  description: company.metaDescription,
+  alternates: {
+    canonical: buildAbsoluteUrl("/"),
+  },
   keywords: [
     "Climora Engimech LLC",
     "Climora ProKitchen",
+    "Climora ClinoX",
     "commercial HVAC",
     "air handling units",
     "cleanroom HVAC",
@@ -38,6 +41,28 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: company.legalName }],
   creator: company.legalName,
+  openGraph: {
+    type: "website",
+    locale: company.ogLocale,
+    url: buildAbsoluteUrl("/"),
+    siteName: company.legalName,
+    title: defaultTitle,
+    description: company.metaDescription,
+    images: [
+      {
+        url: company.logoPath,
+        width: 512,
+        height: 512,
+        alt: `${company.legalName} Logo`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: company.metaDescription,
+    images: [company.logoPath],
+  },
   icons: {
     icon: [
       {
@@ -55,6 +80,19 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.officeName,
+  url: buildAbsoluteUrl("/"),
+  logo: buildAbsoluteUrl(company.logoPath),
+  telephone: company.phoneDisplay,
+  address: {
+    "@type": "PostalAddress",
+    ...company.postalAddress,
+  },
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -70,6 +108,10 @@ export default function RootLayout({
         <link rel="preload" as="image" href="/images/hero-hvac.jpg" />
       </head>
       <body className="font-sans antialiased bg-white text-foreground dark:bg-[#0b0d26] dark:text-slate-100 transition-colors duration-200">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

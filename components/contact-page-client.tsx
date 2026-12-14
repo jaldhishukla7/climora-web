@@ -7,8 +7,8 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { MapPin, Phone, Send, CheckCircle, AlertCircle } from "lucide-react"
-import { useRegion } from "@/components/region-provider"
 import {
+  company,
   contactTopics,
   phoneCountryCodes,
   type AirflowUnit,
@@ -54,7 +54,6 @@ function resolveTopicFromQuery(param: string | null): string {
 
 export function ContactPageClient() {
   const searchParams = useSearchParams()
-  const { activeRegion } = useRegion()
 
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -63,32 +62,20 @@ export function ContactPageClient() {
   const [name, setName] = useState("")
   const [companyName, setCompanyName] = useState("")
   const [phoneCountryCode, setPhoneCountryCode] = useState<string>(
-    activeRegion.defaultDialCode
+    company.defaultDialCode
   )
   const [phone, setPhone] = useState("")
   const [projectCountry, setProjectCountry] = useState<string>(
-    activeRegion.defaultCountry
+    company.defaultCountry
   )
   const [projectLocation, setProjectLocation] = useState("")
   const [topic, setTopic] = useState("")
   const [airflowValue, setAirflowValue] = useState("")
   const [airflowUnit, setAirflowUnit] = useState<AirflowUnit>(
-    activeRegion.primaryAirflowUnit
+    company.primaryAirflowUnit
   )
   const [message, setMessage] = useState("")
   const [botField, setBotField] = useState("")
-  const [hasUserChangedRegionFields, setHasUserChangedRegionFields] = useState(false)
-
-  // Sync defaults from active region until the visitor edits them or URL overrides country
-  useEffect(() => {
-    if (hasUserChangedRegionFields) return
-    const countryParam = searchParams.get("country")
-    if (!countryParam) {
-      setProjectCountry(activeRegion.defaultCountry)
-    }
-    setPhoneCountryCode(activeRegion.defaultDialCode)
-    setAirflowUnit(activeRegion.primaryAirflowUnit)
-  }, [activeRegion, hasUserChangedRegionFields, searchParams])
 
   // Pre-fill from URL query parameters (?topic=prokitchen&item=...&country=...)
   useEffect(() => {
@@ -105,20 +92,8 @@ export function ContactPageClient() {
         prev.trim().length === 0 ? `Enquiry about: ${itemParam}` : prev
       )
     }
-    if (
-      countryParam === "United States" ||
-      countryParam === "India" ||
-      countryParam === "Other"
-    ) {
+    if (countryParam === "United States" || countryParam === "Other") {
       setProjectCountry(countryParam)
-      if (countryParam === "India") {
-        setPhoneCountryCode("+91")
-        setAirflowUnit("m³/h")
-      } else if (countryParam === "United States") {
-        setPhoneCountryCode("+1")
-        setAirflowUnit("CFM")
-      }
-      setHasUserChangedRegionFields(true)
     }
   }, [searchParams])
 
@@ -157,15 +132,12 @@ export function ContactPageClient() {
       setMessage("")
     } catch {
       setError(
-        `We could not submit the form right now. Please call us at ${activeRegion.phones.map((p) => p.display).join(" or ")}.`
+        `We could not submit the form right now. Please call us at ${company.phoneDisplay}.`
       )
     } finally {
       setIsSubmitting(false)
     }
   }
-
-  // Each regional site shows only its own office
-  const orderedMaps = [activeRegion]
 
   const officeCard = (
     <div
@@ -177,8 +149,8 @@ export function ContactPageClient() {
         <div className="flex items-start gap-3">
           <MapPin className="h-5 w-5 text-[#2ECC9A] shrink-0 mt-1" aria-hidden="true" />
           <div className="text-white/95 leading-relaxed">
-            <p className="font-semibold text-white">{activeRegion.officeName}</p>
-            {activeRegion.addressLines.map((line) => (
+            <p className="font-semibold text-white">{company.officeName}</p>
+            {company.addressLines.map((line) => (
               <p key={line}>{line}</p>
             ))}
           </div>
@@ -186,18 +158,13 @@ export function ContactPageClient() {
 
         <div className="flex items-start gap-3">
           <Phone className="h-5 w-5 text-[#2ECC9A] shrink-0 mt-0.5" aria-hidden="true" />
-          <div className="flex flex-col gap-1">
-            {activeRegion.phones.map((p, idx) => (
-              <a
-                key={p.href}
-                href={p.href}
-                aria-label={`${idx === 0 ? `Call us: ${p.display}` : p.display} — ${activeRegion.officeName}`}
-                className="font-semibold text-[#2ECC9A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
-              >
-                {idx === 0 ? `Call us: ${p.display}` : p.display}
-              </a>
-            ))}
-          </div>
+          <a
+            href={company.phoneHref}
+            aria-label={`Call us: ${company.phoneDisplay} — ${company.officeName}`}
+            className="font-semibold text-[#2ECC9A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
+          >
+            {`Call us: ${company.phoneDisplay}`}
+          </a>
         </div>
 
         <p className="text-white/90 text-sm leading-relaxed pt-2 border-t border-white/15">
@@ -208,8 +175,6 @@ export function ContactPageClient() {
       </div>
     </div>
   )
-
-  const orderedCards = [officeCard]
 
   return (
     <div className="bg-[#f8f9ff] dark:bg-[#0b0d26] transition-colors">
@@ -319,10 +284,7 @@ export function ContactPageClient() {
                           aria-label="Country dial code"
                           name="phoneCountryCode"
                           value={phoneCountryCode}
-                          onChange={(e) => {
-                            setPhoneCountryCode(e.target.value)
-                            setHasUserChangedRegionFields(true)
-                          }}
+                          onChange={(e) => setPhoneCountryCode(e.target.value)}
                           className="h-10 rounded-md border border-input bg-white dark:bg-[#0f1130] px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A]"
                         >
                           {phoneCountryCodes.map((c) => (
@@ -336,9 +298,7 @@ export function ContactPageClient() {
                           name="phone"
                           type="tel"
                           required
-                          placeholder={
-                            phoneCountryCode === "+91" ? "98765 43210" : "(555) 234-5678"
-                          }
+                          placeholder="(555) 234-5678"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           className="flex-1"
@@ -353,14 +313,10 @@ export function ContactPageClient() {
                           id="projectCountry"
                           name="projectCountry"
                           value={projectCountry}
-                          onChange={(e) => {
-                            setProjectCountry(e.target.value)
-                            setHasUserChangedRegionFields(true)
-                          }}
+                          onChange={(e) => setProjectCountry(e.target.value)}
                           className="w-full h-10 rounded-md border border-input bg-white dark:bg-[#0f1130] px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E] dark:focus-visible:ring-[#2ECC9A]"
                         >
                           <option value="United States">United States</option>
-                          <option value="India">India</option>
                           <option value="Other">Other</option>
                         </select>
                       </div>
@@ -370,7 +326,7 @@ export function ContactPageClient() {
                         <Input
                           id="projectLocation"
                           name="projectLocation"
-                          placeholder={activeRegion.id === "india" ? "e.g., Pune, MH" : "e.g., Newark, NJ"}
+                          placeholder="e.g., Newark, NJ"
                           value={projectLocation}
                           onChange={(e) => setProjectLocation(e.target.value)}
                         />
@@ -418,10 +374,7 @@ export function ContactPageClient() {
                           >
                             <button
                               type="button"
-                              onClick={() => {
-                                setAirflowUnit("CFM")
-                                setHasUserChangedRegionFields(true)
-                              }}
+                              onClick={() => setAirflowUnit("CFM")}
                               aria-pressed={airflowUnit === "CFM"}
                               className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${airflowUnit === "CFM"
                                   ? "bg-[#2B2D8E] text-white dark:bg-[#2ECC9A] dark:text-[#1a1b4b]"
@@ -432,10 +385,7 @@ export function ContactPageClient() {
                             </button>
                             <button
                               type="button"
-                              onClick={() => {
-                                setAirflowUnit("m³/h")
-                                setHasUserChangedRegionFields(true)
-                              }}
+                              onClick={() => setAirflowUnit("m³/h")}
                               aria-pressed={airflowUnit === "m³/h"}
                               className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${airflowUnit === "m³/h"
                                   ? "bg-[#2B2D8E] text-white dark:bg-[#2ECC9A] dark:text-[#1a1b4b]"
@@ -493,52 +443,39 @@ export function ContactPageClient() {
               )}
             </div>
 
-            {/* Office Contact Cards */}
-            <div className="lg:col-span-5 space-y-6">{orderedCards}</div>
+            {/* Office Contact Card */}
+            <div className="lg:col-span-5 space-y-6">{officeCard}</div>
           </div>
 
-          {/* Office Maps (current region first) */}
-          <div
-            className={`mt-12 grid gap-8 ${orderedMaps.length > 1 ? "md:grid-cols-2" : "grid-cols-1"
-              }`}
-          >
-            {orderedMaps.map((office) => (
-              <div
-                key={office.id}
-                className="bg-white dark:bg-[#161942] rounded-2xl shadow-md border border-gray-200 dark:border-white/15 overflow-hidden"
-              >
-                <div className="px-6 py-4 border-b border-gray-100 dark:border-white/10 flex items-center justify-between">
-                  <div>
-                    <h3 className="font-bold text-[#2B2D8E] dark:text-white">{office.label}</h3>
-                    <p className="text-xs text-gray-600 dark:text-slate-300">{office.mapQuery}</p>
-                  </div>
-                  <div className="flex flex-col items-end gap-0.5">
-                    {office.phones.map((p) => (
-                      <a
-                        key={p.href}
-                        href={p.href}
-                        className="text-xs font-semibold text-[#117A5A] dark:text-[#2ECC9A] hover:underline"
-                      >
-                        {p.display}
-                      </a>
-                    ))}
-                  </div>
+          {/* US Office Map */}
+          <div className="mt-12 grid grid-cols-1 gap-8">
+            <div className="bg-white dark:bg-[#161942] rounded-2xl shadow-md border border-gray-200 dark:border-white/15 overflow-hidden">
+              <div className="px-6 py-4 border-b border-gray-100 dark:border-white/10 flex items-center justify-between">
+                <div>
+                  <h3 className="font-bold text-[#2B2D8E] dark:text-white">{company.officeLabel}</h3>
+                  <p className="text-xs text-gray-600 dark:text-slate-300">{company.mapQuery}</p>
                 </div>
-                <div className="relative h-[320px] w-full bg-gray-100">
-                  <iframe
-                    title={`${office.label} office map — ${office.mapQuery}`}
-                    src={office.mapEmbedUrl}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="absolute inset-0"
-                  />
-                </div>
+                <a
+                  href={company.phoneHref}
+                  className="text-xs font-semibold text-[#117A5A] dark:text-[#2ECC9A] hover:underline"
+                >
+                  {company.phoneDisplay}
+                </a>
               </div>
-            ))}
+              <div className="relative h-[320px] w-full bg-gray-100">
+                <iframe
+                  title={`${company.officeLabel} office map — ${company.mapQuery}`}
+                  src={company.mapEmbedUrl}
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>

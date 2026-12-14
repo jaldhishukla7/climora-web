@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ChevronDown, ArrowRight } from "lucide-react"
-import { useRegion } from "@/components/region-provider"
+import { company } from "@/lib/site-config"
 
 const heroSlides = [
   { src: "/images/hero-hvac.jpg", alt: "Commercial and industrial HVAC systems" },
@@ -18,7 +18,6 @@ const heroSlides = [
 export function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
-  const { activeRegion, href } = useRegion()
 
   useEffect(() => {
     if (isPaused) return
@@ -79,7 +78,7 @@ export function Hero() {
                 <ChevronDown className="ml-2 h-5 w-5 group-hover:translate-y-1 transition-transform" />
               </Button>
             </Link>
-            <Link href={href("/contact")}>
+            <Link href="/contact">
               <Button
                 size="lg"
                 variant="outline"
@@ -91,7 +90,7 @@ export function Hero() {
             </Link>
           </div>
           <p className="mt-6 text-sm text-white/90 font-medium">
-            {activeRegion.heroTagline}
+            {company.heroTagline}
           </p>
         </div>
 

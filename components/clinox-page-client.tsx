@@ -12,16 +12,15 @@ import {
   Sparkles,
   Wrench,
 } from "lucide-react"
-import { useRegion } from "@/components/region-provider"
+import { company } from "@/lib/site-config"
 import { RegionCallButton } from "@/components/region-call-button"
 import { ProKitchenImage } from "@/components/prokitchen-image"
-import { CLINOX_HERO_IMAGE, getClinoxContent } from "@/lib/clinox-data"
+import { CLINOX_HERO_IMAGE, clinoxContent } from "@/lib/clinox-data"
 
 const CUSTOMIZATION_ICONS = [Layers, Wrench, Sparkles, ShieldCheck] as const
 
 export function ClinoxPageClient() {
-  const { region, activeRegion, href } = useRegion()
-  const clinox = getClinoxContent(region)
+  const clinox = clinoxContent
   const [activeId, setActiveId] = useState<string>(clinox.categories[0].id)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
   const navRef = useRef<HTMLElement | null>(null)
@@ -94,11 +93,11 @@ export function ClinoxPageClient() {
             aria-label="Breadcrumb"
             className="flex items-center gap-1.5 text-white/80 text-xs mb-4"
           >
-            <Link href={href("/")} className="hover:text-[#2ECC9A] transition-colors">
+            <Link href="/" className="hover:text-[#2ECC9A] transition-colors">
               Home
             </Link>
             <ChevronRight size={12} aria-hidden="true" />
-            <Link href={href("/#products")} className="hover:text-[#2ECC9A] transition-colors">
+            <Link href="/#products" className="hover:text-[#2ECC9A] transition-colors">
               Products
             </Link>
             <ChevronRight size={12} aria-hidden="true" />
@@ -132,7 +131,7 @@ export function ClinoxPageClient() {
 
           <div className="flex flex-wrap gap-4">
             <Link
-              href={href("/contact?topic=clinox")}
+              href="/contact?topic=clinox"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#2B2D8E] hover:bg-[#f8f9ff] font-semibold rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A]"
             >
               <span>Request ClinoX Quote</span>
@@ -163,21 +162,16 @@ export function ClinoxPageClient() {
             ))}
             <p className="text-base font-medium text-gray-800 dark:text-slate-100">
               Quoted on request — no prices are published.{" "}
-              {activeRegion.phones.map((p, idx) => (
-                <span key={p.href}>
-                  {idx > 0 && " or "}
-                  <a
-                    href={p.href}
-                    aria-label={`Call ${p.display} — ${activeRegion.officeName}`}
-                    className="text-[#2B2D8E] dark:text-[#2ECC9A] underline font-semibold hover:text-[#117A5A] dark:hover:text-white"
-                  >
-                    {`Call ${p.display}`}
-                  </a>
-                </span>
-              ))}
+              <a
+                href={company.phoneHref}
+                aria-label={`Call ${company.phoneDisplay} — ${company.officeName}`}
+                className="text-[#2B2D8E] dark:text-[#2ECC9A] underline font-semibold hover:text-[#117A5A] dark:hover:text-white"
+              >
+                {`Call ${company.phoneDisplay}`}
+              </a>
               , or{" "}
               <Link
-                href={href("/contact?topic=clinox")}
+                href="/contact?topic=clinox"
                 className="text-[#2B2D8E] dark:text-[#2ECC9A] underline font-semibold hover:text-[#117A5A] dark:hover:text-white"
               >
                 use the contact form
@@ -256,9 +250,7 @@ export function ClinoxPageClient() {
 
         <div className="grid gap-6 md:grid-cols-2">
           {clinox.categories.map((cat) => {
-            const quoteUrl = href(
-              `/contact?topic=clinox&item=${encodeURIComponent(cat.name)}`
-            )
+            const quoteUrl = `/contact?topic=clinox&item=${encodeURIComponent(cat.name)}`
             return (
               <article
                 key={cat.id}
@@ -509,7 +501,7 @@ export function ClinoxPageClient() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                href={href("/contact?topic=clinox")}
+                href="/contact?topic=clinox"
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-[#2B2D8E] hover:bg-[#f8f9ff] font-semibold rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2B2D8E]"
               >
                 <span>Request a ClinoX quote</span>

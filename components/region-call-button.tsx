@@ -1,7 +1,5 @@
-"use client"
-
 import { Phone } from "lucide-react"
-import { useRegion } from "@/components/region-provider"
+import { company } from "@/lib/site-config"
 
 interface RegionCallButtonProps {
   className?: string
@@ -14,40 +12,16 @@ export function RegionCallButton({
   label,
   showNumber = false,
 }: RegionCallButtonProps) {
-  const { activeRegion } = useRegion()
-
-  if (label && activeRegion.phones.length === 1) {
-    return (
-      <a
-        href={activeRegion.phoneHref}
-        aria-label={`${label} — ${activeRegion.officeName}`}
-        className={className}
-      >
-        <Phone size={16} aria-hidden="true" />
-        <span>{label}</span>
-      </a>
-    )
-  }
+  const text = showNumber ? `Call ${company.phoneDisplay}` : label || "Call Us Now"
 
   return (
-    <>
-      {activeRegion.phones.map((p) => {
-        const text =
-          showNumber || activeRegion.phones.length > 1
-            ? `Call ${p.display}`
-            : label || "Call Us Now"
-        return (
-          <a
-            key={p.href}
-            href={p.href}
-            aria-label={`${text} — ${activeRegion.officeName}`}
-            className={className}
-          >
-            <Phone size={16} aria-hidden="true" />
-            <span>{text}</span>
-          </a>
-        )
-      })}
-    </>
+    <a
+      href={company.phoneHref}
+      aria-label={`${text} — ${company.officeName}`}
+      className={className}
+    >
+      <Phone size={16} aria-hidden="true" />
+      <span>{text}</span>
+    </a>
   )
 }

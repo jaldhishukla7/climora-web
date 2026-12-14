@@ -1,5 +1,3 @@
-import type { RegionKey } from "@/lib/site-config"
-
 export interface ClinoxCategory {
   id: string
   name: string
@@ -26,58 +24,46 @@ export interface ClinoxFaq {
 
 export const CLINOX_HERO_IMAGE = "/images/clinox/clinox-urban-furniture.jpg"
 
-export function getClinoxContent(region: RegionKey) {
-  const isUs = region === "us"
-  const climateLabel = isUs ? "North American climates" : "Indian climates"
-  const outdoorLabel = isUs
-    ? "demanding North American outdoor conditions — intense UV exposure, snow and freeze-thaw cycles, heavy rain, and coastal salt air"
-    : "demanding Indian outdoor conditions — intense UV radiation, heavy monsoon cycles, high humidity, and coastal salt spray"
-  const deliveryLabel = isUs
-    ? "nationwide US delivery and installation support"
-    : "pan-India delivery and installation support"
-  const citiesLabel = isUs
-    ? "across US commercial, campus, and municipal sites"
-    : "across Indian cities"
-
-  return {
-    brand: "Climora ClinoX",
-    short: "ClinoX",
-    subtitle: "Metal Urban Furniture & Architectural Site Products",
-    heroSummary: `Commercial-grade metal urban furniture, architectural street seating, planter boxes, stainless steel bollards, litter bins, shelters, and pergolas — engineered for ${climateLabel} and high-traffic public spaces.`,
-    pills: [
-      "10+ urban furniture categories",
-      "Custom sizes & 50+ RAL powder finishes",
-      "SS 304 / 316, Aluminum, MS & WPC/NFC",
-    ],
-    overviewHeading: "Climora ClinoX — Metal Urban Furniture",
-    overviewParagraphs: [
-      "Climora ClinoX is our dedicated Metal Urban Furniture and architectural site-furnishing lineup, built around commercial-grade Mild Steel, SS 304/316 Stainless Steel, Powder-Coated Aluminum, and Metal–WPC/NFC Wood hybrids. Instead of sourcing benches, bins, planters, bollards, and shelters from fragmented vendors, developers, architects, and municipal bodies can specify one coordinated metal urban furniture package fabricated to project drawings.",
-      "The lineup spans outdoor and park benches (including aluminum, MS, SS, cast iron, circular, and modular seating), architectural planter boxes, outdoor litter and dual-stream recycling dustbins, SS 304/316 safety bollards, commuter bus stop shelters, cantilever car parking sheds, architectural pergolas and gazebos, heavy-duty institutional canteen tables, and weather-sealed solar/LED street lighting structures.",
-      `Every ClinoX product is engineered for ${outdoorLabel}. Frame metals, timber or WPC/NFC slats, architectural RAL powder-coating shades, anti-graffiti coatings, and bespoke dimensions are customized per project and quoted on request.`,
-    ],
-    highlights: [
-      {
-        number: "01",
-        title: "Structural Rigidity & Vandal Resistance",
-        body: "Heavy-gauge Mild Steel, SS 304/316, and marine-grade Aluminum frames deliver high load-bearing capacity and long-term safety in public parks, transit hubs, and streetscapes.",
-      },
-      {
-        number: "02",
-        title: isUs ? "Engineered for Outdoor Climate Extremes" : "Engineered for Indian Climate Extremes",
-        body: "Dual-coat architectural powder finishes, hot-dip galvanized substrates, and UV-stabilized WPC/NFC composites resist monsoon moisture, heat warping, termites, and coastal salt air.",
-      },
-      {
-        number: "03",
-        title: "Material Harmony & Biophilic Aesthetics",
-        body: "Combines the structural skeleton of precision-fabricated metal with warm wood-grain WPC, NFC Wood, or seasoned hardwood slats to elevate concrete urban landscapes.",
-      },
-      {
-        number: "04",
-        title: "Custom Fabrication & Bulk Project Supply",
-        body: `Flexible sizes, 50+ RAL powder-coated colors, laser-cut branding, and modular layouts built to your landscape architect drawings with ${deliveryLabel}.`,
-      },
-    ],
-    categories: [
+export const clinoxContent = {
+  brand: "Climora ClinoX",
+  short: "ClinoX",
+  subtitle: "Metal Urban Furniture & Architectural Site Products",
+  heroSummary:
+    "Commercial-grade metal urban furniture, architectural street seating, planter boxes, stainless steel bollards, litter bins, shelters, and pergolas — engineered for North American climates and high-traffic public spaces.",
+  pills: [
+    "10+ urban furniture categories",
+    "Custom sizes & 50+ RAL powder finishes",
+    "SS 304 / 316, Aluminum, MS & WPC/NFC",
+  ],
+  overviewHeading: "Climora ClinoX — Metal Urban Furniture",
+  overviewParagraphs: [
+    "Climora ClinoX is our dedicated Metal Urban Furniture and architectural site-furnishing lineup, built around commercial-grade Mild Steel, SS 304/316 Stainless Steel, Powder-Coated Aluminum, and Metal–WPC/NFC Wood hybrids. Instead of sourcing benches, bins, planters, bollards, and shelters from fragmented vendors, developers, architects, and municipal bodies can specify one coordinated metal urban furniture package fabricated to project drawings.",
+    "The lineup spans outdoor and park benches (including aluminum, MS, SS, cast iron, circular, and modular seating), architectural planter boxes, outdoor litter and dual-stream recycling dustbins, SS 304/316 safety bollards, commuter bus stop shelters, cantilever car parking sheds, architectural pergolas and gazebos, heavy-duty institutional canteen tables, and weather-sealed solar/LED street lighting structures.",
+    "Every ClinoX product is engineered for demanding North American outdoor conditions — intense UV exposure, snow and freeze-thaw cycles, heavy rain, and coastal salt air. Frame metals, timber or WPC/NFC slats, architectural RAL powder-coating shades, anti-graffiti coatings, and bespoke dimensions are customized per project and quoted on request.",
+  ],
+  highlights: [
+    {
+      number: "01",
+      title: "Structural Rigidity & Vandal Resistance",
+      body: "Heavy-gauge Mild Steel, SS 304/316, and marine-grade Aluminum frames deliver high load-bearing capacity and long-term safety in public parks, transit hubs, and streetscapes.",
+    },
+    {
+      number: "02",
+      title: "Engineered for Outdoor Climate Extremes",
+      body: "Dual-coat architectural powder finishes, hot-dip galvanized substrates, and UV-stabilized WPC/NFC composites resist moisture, freeze-thaw wear, heat warping, and coastal salt air.",
+    },
+    {
+      number: "03",
+      title: "Material Harmony & Biophilic Aesthetics",
+      body: "Combines the structural skeleton of precision-fabricated metal with warm wood-grain WPC, NFC Wood, or seasoned hardwood slats to elevate concrete urban landscapes.",
+    },
+    {
+      number: "04",
+      title: "Custom Fabrication & Bulk Project Supply",
+      body: "Flexible sizes, 50+ RAL powder-coated colors, laser-cut branding, and modular layouts built to your landscape architect drawings with nationwide US delivery and installation support.",
+    },
+  ],
+  categories: [
       {
         id: "outdoor-benches",
         name: "Outdoor & Park Benches",
@@ -259,7 +245,8 @@ export function getClinoxContent(region: RegionKey) {
         ],
       },
     ] satisfies ClinoxCategory[],
-    climateTableSubtitle: `Engineered for intense UV exposure, heavy rainfall, and coastal salt air ${citiesLabel}.`,
+    climateTableSubtitle:
+      "Engineered for intense UV exposure, heavy rainfall, and coastal salt air across US commercial, campus, and municipal sites.",
     materials: [
       {
         material: "Stainless Steel (SS 304 & 316)",
@@ -331,12 +318,11 @@ export function getClinoxContent(region: RegionKey) {
       },
       {
         q: "Do you supply bulk quantities for townships, factories, and municipal projects?",
-        a: `Yes. We supply bulk commercial, industrial, real-estate, and municipal projects with ${deliveryLabel}.`,
+        a: "Yes. We supply bulk commercial, industrial, real-estate, and municipal projects with nationwide US delivery and installation support.",
       },
       {
         q: "How do I request a specification or project quote for ClinoX?",
         a: "Share your required product categories, approximate quantities, material preference, and project location via the contact form or by calling us — every item is quoted on request.",
       },
     ] satisfies ClinoxFaq[],
-  }
 }

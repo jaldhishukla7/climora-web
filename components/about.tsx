@@ -1,11 +1,8 @@
-"use client"
-
 import Image from "next/image"
 import { Lightbulb, Target, Users, MapPin, FileCheck2 } from "lucide-react"
-import { useRegion } from "@/components/region-provider"
+import { company } from "@/lib/site-config"
 
 export function About() {
-  const { activeRegion } = useRegion()
 
   return (
     <section
@@ -52,7 +49,7 @@ export function About() {
               <div className="flex items-center gap-3 text-[#2B2D8E] dark:text-white font-semibold text-sm sm:text-base">
                 <MapPin className="h-5 w-5 text-[#117A5A] dark:text-[#2ECC9A] shrink-0" aria-hidden="true" />
                 <span>
-                  {activeRegion.aboutOfficeLine}
+                  {company.aboutOfficeLine}
                 </span>
               </div>
               <div className="flex items-center gap-3 text-[#2B2D8E] dark:text-white font-semibold text-sm sm:text-base">

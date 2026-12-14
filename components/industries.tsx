@@ -3,7 +3,6 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { useRegion } from "@/components/region-provider"
 import {
   Pill,
   UtensilsCrossed,
@@ -96,7 +95,6 @@ const industries: Industry[] = [
 ]
 
 function IndustryCard({ industry }: { industry: Industry }) {
-  const { href } = useRegion()
   const [isActive, setIsActive] = useState(false)
   const Icon = industry.icon
 
@@ -161,7 +159,7 @@ function IndustryCard({ industry }: { industry: Industry }) {
   if (industry.href) {
     return (
       <Link
-        href={href(industry.href)}
+        href={industry.href}
         className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D8E]"
       >
         {cardInner}

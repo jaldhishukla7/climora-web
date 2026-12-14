@@ -105,7 +105,7 @@ export const prokitchenCategories: ProKitchenCategory[] = [
     shortLabel: "02 · Tandoor & hot plates",
     title: "02 · Tandoor, chapati, dosa and hot plates",
     intro:
-      "Tandoors and chapati puffers anchor the bread station, and dosa plates and hot plates complete the griddle line - the specialty equipment Indian restaurants and caterers ask for by name, in India and across the US.",
+      "Tandoors and chapati puffers anchor the bread station, and dosa plates and hot plates complete the griddle line - the specialty equipment Indian restaurants and caterers ask for by name across the US.",
     items: [
       {
         name: "Sizzler Plate Warmer Range",

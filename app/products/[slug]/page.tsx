@@ -3,13 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { CheckCircle2, ChevronRight, FileText } from "lucide-react"
 import { allProducts, getProductBySlug } from "@/lib/products-data"
-import {
-  REGION_SLUGS,
-  company,
-  getRegionBySlug,
-  regionAlternates,
-  withRegion,
-} from "@/lib/site-config"
+import { buildAbsoluteUrl, company } from "@/lib/site-config"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { FloatingContact } from "@/components/floating-contact"
@@ -18,7 +12,7 @@ import { RegionCallButton } from "@/components/region-call-button"
 import type { Metadata } from "next"
 
 interface Props {
-  params: Promise<{ region: string; slug: string }>
+  params: Promise<{ slug: string }>
 }
 
 function getContactTopicParam(slug: string): string {
@@ -46,32 +40,29 @@ function getContactTopicParam(slug: string): string {
 }
 
 export async function generateStaticParams() {
-  return REGION_SLUGS.flatMap((region) =>
-    allProducts.map((p) => ({ region, slug: p.slug }))
-  )
+  return allProducts.map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { region, slug } = await params
-  const r = getRegionBySlug(region)
+  const { slug } = await params
   const product = getProductBySlug(slug)
-  if (!r || !product) return {}
+  if (!product) return {}
 
   const title = `${product.title} | ${company.legalName}`
   const description = `${product.description} Quoted on request.`
-  const alternates = regionAlternates(`/products/${product.slug}`, r.slug)
+  const canonical = buildAbsoluteUrl(`/products/${product.slug}`)
 
   return {
     title,
     description,
-    alternates,
+    alternates: { canonical },
     openGraph: {
       type: "website",
-      url: alternates.canonical,
+      url: canonical,
       title,
       description,
       siteName: company.legalName,
-      locale: r.ogLocale,
+      locale: company.ogLocale,
       images: [
         {
           url: product.image,
@@ -83,16 +74,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductPage({ params }: Props) {
-  const { region, slug } = await params
-  const r = getRegionBySlug(region)
+  const { slug } = await params
   const product = getProductBySlug(slug)
-  if (!r || !product) notFound()
+  if (!product) notFound()
 
   const topicParam = getContactTopicParam(product.slug)
-  const quoteHref = withRegion(
-    `/contact?topic=${topicParam}&item=${encodeURIComponent(product.title)}`,
-    r.slug
-  )
+  const quoteHref = `/contact?topic=${topicParam}&item=${encodeURIComponent(product.title)}`
 
   return (
     <div className="min-h-screen bg-white dark:bg-[#0b0d26] font-sans flex flex-col transition-colors">
@@ -112,11 +99,11 @@ export default async function ProductPage({ params }: Props) {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-white/80 text-xs mb-4">
-            <Link href={withRegion("/", r.slug)} className="hover:text-[#2ECC9A] transition-colors">
+            <Link href="/" className="hover:text-[#2ECC9A] transition-colors">
               Home
             </Link>
             <ChevronRight size={12} aria-hidden="true" />
-            <Link href={withRegion("/#products", r.slug)} className="hover:text-[#2ECC9A] transition-colors">
+            <Link href="/#products" className="hover:text-[#2ECC9A] transition-colors">
               Products
             </Link>
             <ChevronRight size={12} aria-hidden="true" />

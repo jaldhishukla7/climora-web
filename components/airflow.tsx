@@ -1,8 +1,3 @@
-"use client"
-
-import { useRegion } from "@/components/region-provider"
-import type { RegionKey } from "@/lib/site-config"
-
 const CFM_TO_M3H = 1.699
 
 /**
@@ -26,7 +21,6 @@ export function m3hToCfm(m3h: number): number {
 export interface AirflowProps {
   cfm?: number | [number, number]
   m3h?: number | [number, number]
-  regionOverride?: RegionKey
 }
 
 function formatNumber(n: number): string {
@@ -36,11 +30,9 @@ function formatNumber(n: number): string {
 export function formatAirflowText({
   cfm,
   m3h,
-  region = "us",
 }: {
   cfm?: number | [number, number]
   m3h?: number | [number, number]
-  region?: RegionKey
 }): string {
   let cfmLabel = ""
   let m3hLabel = ""
@@ -67,11 +59,9 @@ export function formatAirflowText({
     return ""
   }
 
-  return region === "india" ? `${m3hLabel} (${cfmLabel})` : `${cfmLabel} (${m3hLabel})`
+  return `${cfmLabel} (${m3hLabel})`
 }
 
-export function Airflow({ cfm, m3h, regionOverride }: AirflowProps) {
-  const { region } = useRegion()
-  const active = regionOverride ?? region
-  return <span>{formatAirflowText({ cfm, m3h, region: active })}</span>
+export function Airflow({ cfm, m3h }: AirflowProps) {
+  return <span>{formatAirflowText({ cfm, m3h })}</span>
 }
