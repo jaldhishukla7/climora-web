@@ -1,4 +1,4 @@
-export const SITE_URL = "https://climora-web.netlify.app"
+export const SITE_URL = "https://climoraengimech.com"
 
 export type RegionKey = "us" | "india"
 export type AirflowUnit = "CFM" | "m³/h"
