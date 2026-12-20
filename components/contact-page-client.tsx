@@ -1,12 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { usePathname, useSearchParams } from "next/navigation"
+import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { MapPin, Phone, Mail, Send, CheckCircle, AlertCircle } from "lucide-react"
+import { MapPin, Phone, Send, CheckCircle, AlertCircle } from "lucide-react"
 import {
   company,
   contactTopics,
@@ -52,16 +52,10 @@ function resolveTopicFromQuery(param: string | null): string {
   }
 }
 
-type QuoteResult =
-  | { ok: true; reference: string }
-  | { ok: false; error: string; fieldErrors?: Record<string, string> }
-
 export function ContactPageClient() {
-  const pathname = usePathname()
   const searchParams = useSearchParams()
 
   const [isSubmitted, setIsSubmitted] = useState(false)
-  const [reference, setReference] = useState("")
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState("")
 
@@ -113,52 +107,22 @@ export function ContactPageClient() {
     setIsSubmitting(true)
     setError("")
 
-    const payload = {
-      name,
-      company: companyName,
-      email,
-      phoneCountryCode,
-      phone,
-      projectCountry,
-      projectLocation,
-      topic,
-      airflowValue,
-      airflowUnit,
-      message,
-      source: pathname,
-      "bot-field": botField,
-    }
+    const formData = new FormData(e.currentTarget)
+    formData.set("form-name", "contact")
 
     try {
-      const res = await fetch("/api/quote.php", {
+      const res = await fetch("/__forms.html", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(
+          Array.from(formData.entries()).map(([k, v]) => [k, String(v)])
+        ).toString(),
       })
 
-      const data = (await res.json().catch(() => null)) as QuoteResult | null
-
-      if (!res.ok || !data || typeof data.ok !== "boolean") {
-        setError(
-          data && "error" in data && data.error
-            ? data.error
-            : `We could not send your request right now. Please call us at ${company.phoneDisplay} or email ${company.salesEmail}.`
-        )
-        return
+      if (!res.ok) {
+        throw new Error(`Submission returned ${res.status}`)
       }
 
-      if (!data.ok) {
-        setError(
-          data.error ||
-            `We could not send your request right now. Please call us at ${company.phoneDisplay} or email ${company.salesEmail}.`
-        )
-        return
-      }
-
-      setReference(data.reference)
       setIsSubmitted(true)
       setName("")
       setCompanyName("")
@@ -170,7 +134,7 @@ export function ContactPageClient() {
       setMessage("")
     } catch {
       setError(
-        `We could not submit the form right now. Please call us at ${company.phoneDisplay} or email ${company.salesEmail}.`
+        `We could not submit the form right now. Please call us at ${company.phoneDisplay}.`
       )
     } finally {
       setIsSubmitting(false)
@@ -202,17 +166,6 @@ export function ContactPageClient() {
             className="font-semibold text-[#2ECC9A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded"
           >
             {`Call us: ${company.phoneDisplay}`}
-          </a>
-        </div>
-
-        <div className="flex items-start gap-3">
-          <Mail className="h-5 w-5 text-[#2ECC9A] shrink-0 mt-0.5" aria-hidden="true" />
-          <a
-            href={company.salesEmailHref}
-            aria-label={`Email us: ${company.salesEmail}`}
-            className="font-semibold text-[#2ECC9A] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2ECC9A] rounded break-all"
-          >
-            {company.salesEmail}
           </a>
         </div>
 
@@ -254,43 +207,12 @@ export function ContactPageClient() {
                   <h2 className="text-2xl font-bold text-[#2B2D8E] dark:text-white mb-3">
                     Request Received
                   </h2>
-                  <p className="text-gray-700 dark:text-slate-200 text-lg mb-3">
-                    Thank you. Our sales team has your request
-                    {reference ? (
-                      <>
-                        {" "}
-                        (reference{" "}
-                        <strong className="font-mono text-[#2B2D8E] dark:text-[#2ECC9A]">
-                          {reference}
-                        </strong>
-                        )
-                      </>
-                    ) : null}{" "}
-                    and will reply from{" "}
-                    <a
-                      href={company.salesEmailHref}
-                      className="font-semibold text-[#117A5A] dark:text-[#2ECC9A] hover:underline"
-                    >
-                      {company.salesEmail}
-                    </a>
-                    .
-                  </p>
-                  <p className="text-gray-600 dark:text-slate-300 text-sm mb-8">
-                    For anything urgent, call{" "}
-                    <a
-                      href={company.phoneHref}
-                      className="font-semibold text-[#2B2D8E] dark:text-[#2ECC9A] hover:underline"
-                    >
-                      {company.phoneDisplay}
-                    </a>
-                    .
+                  <p className="text-gray-700 dark:text-slate-200 text-lg mb-8">
+                    Thank you. We will get back to you with a quotation.
                   </p>
                   <Button
                     type="button"
-                    onClick={() => {
-                      setIsSubmitted(false)
-                      setReference("")
-                    }}
+                    onClick={() => setIsSubmitted(false)}
                     className="bg-[#2B2D8E] hover:bg-[#4A4CC8] dark:bg-[#2ECC9A] dark:text-[#1a1b4b] dark:hover:bg-[#25b889] text-white"
                   >
                     Submit Another Request
@@ -309,6 +231,8 @@ export function ContactPageClient() {
                   <form
                     name="contact"
                     method="POST"
+                    data-netlify="true"
+                    netlify-honeypot="bot-field"
                     onSubmit={handleSubmit}
                     className="space-y-5"
                   >
@@ -467,8 +391,8 @@ export function ContactPageClient() {
                               onClick={() => setAirflowUnit("CFM")}
                               aria-pressed={airflowUnit === "CFM"}
                               className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${airflowUnit === "CFM"
-                                  ? "bg-[#2B2D8E] text-white dark:bg-[#2ECC9A] dark:text-[#1a1b4b]"
-                                  : "text-[#2B2D8E] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10"
+                                ? "bg-[#2B2D8E] text-white dark:bg-[#2ECC9A] dark:text-[#1a1b4b]"
+                                : "text-[#2B2D8E] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10"
                                 }`}
                             >
                               CFM
@@ -478,8 +402,8 @@ export function ContactPageClient() {
                               onClick={() => setAirflowUnit("m³/h")}
                               aria-pressed={airflowUnit === "m³/h"}
                               className={`px-2.5 py-1 text-xs font-semibold rounded transition-colors ${airflowUnit === "m³/h"
-                                  ? "bg-[#2B2D8E] text-white dark:bg-[#2ECC9A] dark:text-[#1a1b4b]"
-                                  : "text-[#2B2D8E] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10"
+                                ? "bg-[#2B2D8E] text-white dark:bg-[#2ECC9A] dark:text-[#1a1b4b]"
+                                : "text-[#2B2D8E] dark:text-slate-200 hover:bg-white dark:hover:bg-white/10"
                                 }`}
                             >
                               m³/h
