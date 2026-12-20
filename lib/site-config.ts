@@ -26,6 +26,8 @@ export const company = {
   },
   phoneDisplay: "+1 224 806 7241",
   phoneHref: "tel:+12248067241",
+  salesEmail: "sales@climoraengimech.com",
+  salesEmailHref: "mailto:sales@climoraengimech.com",
   whatsappEnabled: true,
   whatsappNumber: "12248067241",
   mapQuery: "155 Willowbrook Blvd, Wayne, NJ 07470",
